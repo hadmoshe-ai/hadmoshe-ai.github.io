@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הגינה הסודית שלי</title>
+<meta name="description" content="יומן ומדריך בעברית לגידול ירקות ופירות בבית">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fdecb3">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הגינה הסודית">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light;--sun:#fdecb3;--ink:#14245c;--card:#ffcadb;--red:#14245c;--redband:#fdecb3;--green:#14245c;--leaf:#fdecb3;--line:#e08fae;--soft:#33406f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:30px}h3{font-size:21px}p{margin:0}
+.band{padding:36px max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:0;border-radius:14px;padding:8px 16px;font-weight:700}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.red{background:var(--red);color:#fff}.line{background:transparent;border:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pep" viewBox="0 0 60 76"><path d="M30 20C44 8 60 18 56 40c-3 18-9 32-17 32-4 0-6-3-9-3s-5 3-9 3C13 72 7 58 4 40 0 18 16 8 30 20Z" fill="currentColor"/><path d="M30 20c9-7 20-6 25 4 3 20-5 44-16 48-4 0-6-3-9-3 8-14 8-34 0-49Z" fill="#000" opacity=".14"/><path d="M13 28c-3 9 0 20 4 28" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M14 18c8-8 24-8 32 0-6 5-10 2-16 7-6-5-10-2-16-7Z" fill="#3c8f3f"/><path d="M30 15c0-6 2-9 7-12" stroke="#2c6e30" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+
+<style>
+[hidden]{display:none!important}
+#nav{position:sticky;top:0;z-index:4;background:var(--sun);border-bottom:4px solid #14245c;padding:8px max(5vw,16px)}
+#nav .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;max-width:1180px}
+#nav a{color:var(--ink);text-decoration:none}.logo{font:400 23px "Secular One",Assistant,sans-serif;display:flex;align-items:center;gap:8px;min-height:44px}
+.logo svg{width:66px;height:57px;margin-block:-4px}
+#nav nav{display:flex;gap:4px}#nav nav a{padding:9px 15px;border-radius:12px;font-weight:700;min-height:44px}
+#nav nav a[aria-current]{background:#14245c;color:#fdecb3}
+@media(max-width:559px){#nav nav{width:100%}#nav nav a{flex:1;text-align:center;padding-inline:4px}}
+.pg{background:var(--sun);padding-block:34px}.pg h1{font-size:clamp(34px,6vw,50px)}.pg p{font-size:19px;margin-top:8px;max-width:60ch}
+</style>
+<header id="nav"><div class="in"><a class="logo" href="#garden"><svg id="lg" viewBox="0 0 116 100" aria-hidden="true"></svg>הגינה הסודית שלי</a>
+<nav aria-label="עמודי האתר"><a href="#home">בית</a><a href="#guide">מדריך</a><a href="#journal">יומן</a><a href="#help">בעיות</a></nav></div></header>
+<main>
+<div data-v="garden"><section class="band pg"><div class="in"><h1>מה מגדלים היום?</h1><p>בוחרים ירק או פרי, ונכנסים לגינה שלו.</p></div></section>
+<style>
+.gar{background:var(--sun);padding-top:0}.gar h2{margin:6px 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}.tools .chips{margin:0}
+#find{flex:1 1 100%;min-height:46px;border:2px solid var(--ink);border-radius:22px;background:#fff5f9;padding:8px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.grid button,.mine button{background:var(--card);border-radius:22px;padding:14px 8px;display:grid;justify-items:center;align-content:start;gap:3px;font-weight:400}
+.grid svg{width:78px;height:101px}.grid b,.mine b{font:400 20px/1.2 "Secular One",Assistant,sans-serif}
+.grid button:hover,.mine button:hover{filter:brightness(.97)}.grid button:active,.mine button:active{transform:translateY(2px)}
+.tag{background:var(--ink);color:#fff;border-radius:12px;font-size:14px;padding:1px 10px;font-weight:600}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-bottom:34px}
+.mine button{grid-template-columns:64px minmax(0,1fr);justify-items:start;text-align:start;align-items:center;column-gap:12px;padding:12px 16px}.mine svg{width:60px;height:78px;grid-row:1/4}
+.mine .due{font-weight:700}
+</style>
+<section class="band gar"><div class="in"><div id="mw"><h2>בגינה שלי</h2><div class="mine" id="mine"></div></div>
+<h2>לבחור ירק או פרי</h2><div class="tools"><input type="search" id="find" placeholder="חיפוש" aria-label="חיפוש ירק או פרי"><div class="chips" id="kinds"></div></div><p class="sm" id="kn" style="margin:-6px 0 14px" hidden></p><div class="grid" id="grid"></div></div></section></div>
+<div data-v="home" hidden>
+<style>
+.bunt{display:flex;justify-content:space-around;position:relative;height:74px;overflow:hidden}
+.bunt::before{content:"";position:absolute;inset:-46px -4% auto;height:66px;border:4px solid #2c6e30;border-radius:0 0 50% 50%}
+.bunt svg{width:34px;height:44px;margin-top:8px;position:relative;flex:none}
+.bunt svg:nth-child(n+3):nth-child(-n+7){margin-top:16px}
+.hero h1{font-size:clamp(36px,6vw,52px)}
+.top{display:grid;align-items:stretch}
+@media(min-width:680px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top{min-height:600px}}
+.pic{display:flex;flex-direction:column}.age{background:var(--card);padding:14px max(4vw,16px);display:grid;gap:8px}
+.pk{display:flex;align-items:center;gap:12px;font-weight:700;min-height:44px}.pk input{accent-color:#14245c;min-height:44px;flex:1}
+#art{width:100%;height:auto;flex:1;min-height:290px;display:block;background:#9ad7ee}
+.now{padding:4px max(4vw,16px) 30px;max-width:640px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.now h2{font-size:27px;margin-bottom:4px}.now .btns{display:flex;flex-wrap:wrap;gap:10px}
+#water{font-size:21px;min-height:58px;flex:1 1 170px}#wet{flex:1 1 170px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px}
+.days div{border-radius:12px;padding:6px 0;background:var(--card)}
+.days b{display:block;font-size:18px}.days svg{width:18px;height:22px;display:block;margin:2px auto 0}
+.days .t{outline:3px solid var(--red)}
+.sm{font-size:15px;color:var(--soft)}
+</style>
+<section class="hero"><div class="top"><div class="pic">
+<svg id="art" viewBox="0 0 600 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="עציץ על אדן החלון">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7cc8ea"/><stop offset="1" stop-color="#d9f1ec"/></linearGradient><clipPath id="pc"><path d="M222 290h156l-18 112q-2 10-12 10h-96q-10 0-12-10Z"/></clipPath></defs>
+<rect width="600" height="440" fill="url(#sky)"/><circle cx="470" cy="92" r="66" fill="#ffe680" opacity=".6"/><circle cx="470" cy="92" r="44" fill="#ffc928"/>
+<path d="M0 330Q130 220 290 310T600 270V440H0Z" fill="#a9d98c"/><path d="M0 370Q180 290 350 350T600 330V440H0Z" fill="#7dc067"/>
+<path d="M293 0h14v400h-14zM0 168h600v12H0z" fill="#fff8ea" opacity=".85"/>
+<path d="M0 0h130Q120 170 0 270ZM600 0H490Q500 170 600 270Z" fill="#e2332a"/><path d="M0 0h60Q60 150 0 220ZM600 0h-50Q552 150 600 220Z" fill="#b81d17"/>
+<g fill="#ffd04a"><circle cx="88" cy="40" r="7"/><circle cx="80" cy="110" r="7"/><circle cx="40" cy="170" r="7"/><circle cx="522" cy="50" r="7"/><circle cx="535" cy="125" r="7"/><circle cx="568" cy="185" r="7"/></g>
+<rect y="396" width="600" height="44" fill="#fff8ea"/><rect y="424" width="600" height="16" fill="#e6cfa5"/><ellipse cx="322" cy="413" rx="104" ry="9" fill="#b99a66" opacity=".5"/>
+<g id="plant"></g>
+<g clip-path="url(#pc)"><path d="M210 280h180v140H210z" fill="#f07a2b"/><path d="M324 280h70v140h-86Z" fill="#d35d18"/><path d="M210 306l15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12 15 12 15-12" fill="none" stroke="#ffe08a" stroke-width="5"/></g>
+<rect x="210" y="268" width="180" height="28" rx="8" fill="#ff9142"/><path d="M324 268h58q8 0 8 8v12q0 8-8 8h-62Z" fill="#e06d22"/><g id="face"></g>
+</svg>
+<div class="age"><p><b id="ad">יום ראשון</b> <span id="at"></span></p>
+<label class="pk">הצצה קדימה<input type="range" id="peek" min="0" max="185" value="0"></label>
+<button type="button" class="line" id="today" style="justify-self:start" hidden>חזרה להיום</button></div></div>
+<div class="now"><div class="bunt" id="bunt" aria-hidden="true"></div><a class="go" href="#garden" style="margin:0">לכל הירקות והפירות</a><h1 id="hh"></h1><div aria-live="polite">
+<h2 id="head">רגע, פותחת את היומן</h2><p id="sub"></p></div>
+<div class="btns" id="nb" hidden><button class="red" id="begin" style="flex:1 1 100%;min-height:58px;font-size:21px" disabled>התחלתי לגדל</button></div>
+<div class="btns" id="wb"><button class="red" id="water" disabled>השקיתי עכשיו</button><button class="line" id="wet" disabled>בדקתי, עוד לח</button></div>
+<div class="days" id="days"></div>
+<p class="sm">לפני השקיה תמיד בודקים עם אצבע: יבש בעומק 2 ס״מ? משקים. לח? מחכים יום.</p>
+</div></div></section>
+<style>
+.app footer{display:none}
+.today{background:var(--redband)}.today h2{margin-bottom:18px}
+.three{display:grid;gap:16px}@media(min-width:680px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three .pan{display:flex;flex-direction:column;gap:10px}.three .pan h3{margin:0}.three ul{margin:0;padding-inline-start:20px}.three li{padding:3px 0}
+.go{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--green);text-underline-offset:4px}
+</style>
+<section class="band today"><div class="in"><h2>מה קורה עכשיו</h2><div class="three">
+<div class="pan"><h3 id="hs"></h3><div id="ht"></div><a class="go" href="#guide">למדריך של השלב הזה</a></div>
+<div class="pan"><h3>הרישום האחרון</h3><div id="hl"></div><a class="go" href="#journal">לרשום משהו ביומן</a></div>
+<div class="pan"><h3>משהו נראה לא טוב?</h3><p>עלים צהובים, עובש, חרקים או נבט שנופל: מוצאים את הסימן ורואים מה לעשות.</p><a class="go" href="#help">לבעיות ופתרונות</a></div>
+</div><button type="button" class="line" id="out" style="margin-top:24px">להוציא מהגינה שלי</button></div></section>
+</div>
+
+<div data-v="guide" hidden><section class="band pg"><div class="in"><h1 class="nm" data-t="המדריך של"></h1><p>בוחרים את השלב שבו הצמח נמצא, והעמוד מתעדכן. גם הבית והתזכורת להשקות לפיו.</p></div></section>
+<style>
+.guide{background:var(--redband)}
+.steps{display:flex;gap:8px;overflow-x:auto;margin:18px 0;padding:4px}
+.steps button{flex:1 0 108px;background:var(--card);color:var(--ink);display:grid;justify-items:center;gap:2px}
+.steps button[aria-pressed=true]{background:#14245c;color:#fdecb3}
+.two{display:grid;gap:16px}@media(min-width:680px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.pan{background:var(--card);color:var(--ink);border-radius:22px;padding:22px}
+.pan h3{margin-bottom:10px}.pan h3:not(:first-child){margin-top:20px}
+.pan label{display:flex;gap:12px;padding:9px 0;min-height:44px;cursor:pointer}
+.pan label+label{border-top:1px solid var(--line)}
+.pan input{width:24px;height:24px;flex:none;accent-color:#14245c;margin:1px 0}
+.pan input:checked+span{text-decoration:line-through;opacity:.65}
+</style>
+<section class="band guide"><div class="in"><h2>באיזה שלב אנחנו?</h2>
+<div class="steps" id="steps"></div>
+<div class="two"><div class="pan"><h3>מה לעשות עכשיו</h3><div id="todo"></div></div>
+<div class="pan"><h3>איפה לשים</h3><p id="where"></p><h3>איך להשקות</h3><p id="how"></p><h3>עוברים שלב כש…</h3><p id="next"></p></div></div>
+</div></section>
+<style>
+.sow{background:var(--leaf)}.sow h2{margin-bottom:16px}
+.sow ol{margin:0;padding-inline-start:26px}.sow ol li{padding:7px 0}.sow ol li::marker{font-weight:700;color:var(--red)}
+.sow ul{margin:0;padding-inline-start:20px}.sow ul li{padding:5px 0}
+.yr{background:var(--sun)}.yr .pan{margin-top:16px}
+.mon,.yb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}.mon{font-size:clamp(13px,1.7vw,15px);text-align:center;font-weight:700;margin-bottom:8px}
+.mon span{border-radius:8px;padding:3px 0}.mon .t{background:var(--red);color:#fff}
+.nw{display:none}@media(max-width:559px){.wd{display:none}.nw{display:inline}}
+.yl{font-weight:700;margin-top:12px}.yb{height:22px;background:#fff5f9;border-radius:11px;margin-top:4px}.yb i{border-radius:11px}
+</style>
+<section class="band sow"><div class="in"><h2>איך מתחילים</h2><div class="two">
+<div class="pan"><ol id="sow"></ol></div>
+<div class="pan"><h3>מה צריך</h3><ul id="need"></ul></div></div></div></section>
+<section class="band yr"><div class="in"><h2>מתי בשנה, בישראל</h2><div class="pan"><div class="mon" id="mon"></div><div id="yr"></div><p class="sm" style="margin-top:14px" id="yn"></p></div></div></section>
+</div>
+
+<div data-v="journal" hidden><section class="band pg"><div class="in"><h1 class="nm" data-t="היומן של"></h1><p id="count"></p><p class="sm" id="loc" hidden>הגינה שלכם נשמרת רק במכשיר הזה.</p></div></section>
+<style>
+.log{background:var(--leaf)}
+form{display:grid;gap:14px;align-content:start}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:700;padding:0;margin-bottom:8px}
+fieldset label{position:relative;display:flex!important;align-items:center;min-height:44px;padding:6px 14px!important;border:2px solid var(--line)!important;border-radius:22px;font-weight:600}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%!important;height:100%!important;margin:0!important;cursor:pointer}
+fieldset label:has(:checked){background:#14245c;border-color:#14245c!important;color:#fff}
+fieldset label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.f{display:grid!important;gap:4px!important;font-weight:700;padding:0!important;border:0!important}
+.f input,.f textarea{width:100%;height:auto;min-height:46px;margin:0;border:2px solid var(--line);border-radius:12px;background:#fff5f9;padding:9px 12px;font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#list{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto}
+#list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+#list li:first-child{border-top:0}#list li>svg{width:30px;height:38px}
+#list p{overflow-wrap:anywhere;white-space:pre-wrap}
+#list .sm{white-space:nowrap}#list .ac{display:block}
+#list button{background:none;padding:4px 0;margin-inline-end:18px;text-decoration:underline;font-size:15px;color:var(--soft)}
+#toast{position:fixed;bottom:18px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#14245c;color:#fff;border-radius:16px;padding:8px 18px;display:flex;align-items:center;gap:14px;z-index:5}
+#toast[hidden]{display:none}#toast button{background:#fdecb3;color:#14245c}
+</style>
+<section class="band log"><div class="in"><div class="two"><form class="pan" id="form"><h3 id="ft" style="margin:0">רישום חדש</h3>
+<fieldset><legend>מה עשית?</legend>
+<label><input type="radio" name="kind" id="k-note" value="note" checked>סתם הערה</label>
+<label><input type="radio" name="kind" id="k-water" value="water">השקיתי</label>
+<label><input type="radio" name="kind" id="k-feed" value="feed">דישנתי</label>
+<label><input type="radio" name="kind" id="k-move" value="move">העברתי מקום או עציץ</label>
+<label><input type="radio" name="kind" id="k-sprout" value="sprout">משהו צמח</label>
+<label><input type="radio" name="kind" id="k-bug" value="bug">יש בעיה</label>
+<label><input type="radio" name="kind" id="k-pick" value="pick">קטפתי</label></fieldset>
+<label class="f">מה לכתוב?<textarea id="note" rows="3" maxlength="1000" placeholder="למשל: יצאו שני עלים קטנים"></textarea></label>
+<label class="f">מתי? (ריק = עכשיו)<input type="datetime-local" id="when"></label>
+<div class="row"><button class="red" id="save" disabled>שמירה ביומן</button><button type="button" class="line" id="cancel" hidden>ביטול</button></div>
+</form>
+<div class="pan"><h3>מה כבר עשיתי</h3><ul id="list"></ul></div></div></div></section>
+</div>
+
+<div data-v="help" hidden><section class="band pg"><div class="in"><h1 class="nm" data-t="בעיות ופתרונות של"></h1><p>איפה רואים את הבעיה?</p><div class="chips" id="chips"></div></div></section>
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{background:var(--card);border-radius:22px}.chips button[aria-pressed=true]{background:#14245c;color:#fff}
+.hlp{background:var(--redband)}.pr{display:grid;gap:16px}@media(min-width:680px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr .pan{display:flex;flex-direction:column;gap:8px}.pr h3{margin:0}.pr button{align-self:flex-start;margin-top:auto;font-size:15px}
+</style>
+<section class="band hlp"><div class="in pr" id="pr"></div></section></div>
+
+</main>
+<style>
+footer{background:var(--sun);border-top:4px solid #14245c;padding:26px max(5vw,16px);text-align:center}footer a{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-inline:9px}
+footer svg{width:26px;height:34px;margin:0 4px}
+</style>
+<footer><div aria-hidden="true" id="fv"></div>
+<a href="#garden">עמוד הפתיחה</a><a href="privacy.html">פרטיות</a></footer>
+<style>
+#inst{border:4px solid var(--ink);border-radius:28px;background:var(--card);color:var(--ink);padding:28px 24px;width:min(400px,calc(100% - 32px));text-align:center}
+#inst::backdrop{background:#14245cb3}#inst img{width:128px;height:128px}#inst h2{margin:12px 0 18px}#inst p{margin-bottom:14px}#inst button{width:100%;margin-top:8px}#ib{font-size:22px;min-height:60px}
+</style>
+<dialog id="inst" aria-labelledby="ih"><img id="ico" alt=""><h2 id="ih">התקנת אפליקציה: הגינה הסודית שלי</h2><p id="ip" hidden></p><button type="button" class="red" id="ib">להתקין</button><button type="button" class="line" id="ix">לא עכשיו</button></dialog>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="undo">ביטול</button></div>
+
+<script>{
+const $=i=>document.getElementById(i),DAY=864e5;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* every plant's picture on a 60x76 sheet: b(color) is the body, t the greens on top, e where the sunglasses sit [y, size] */
+const sha=d=>`<path d="${d}" fill="#000" opacity=".14"/>`,hi=d=>`<path d="${d}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".5"/>`;
+const pa=(d,f)=>`<path d="${d}" fill="${f}"/>`,ln=(d,c,w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const twig=ln('M30 15c0-6 2-9 7-12','#2c6e30',6);
+const capsule='M30 9c10 0 14 8 14 20v26c0 12-5 19-14 19s-14-7-14-19V29C16 17 20 9 30 9Z';
+const IC={
+pepper:{c:'#e2332a',g:'#5dbb46',e:[33,1],b:c=>pa('M30 20C44 8 60 18 56 40c-3 18-9 32-17 32-4 0-6-3-9-3s-5 3-9 3C13 72 7 58 4 40 0 18 16 8 30 20Z',c)+sha('M30 20c9-7 20-6 25 4 3 20-5 44-16 48-4 0-6-3-9-3 8-14 8-34 0-49Z')+hi('M13 28c-3 9 0 20 4 28'),t:pa('M14 18c8-8 24-8 32 0-6 5-10 2-16 7-6-5-10-2-16-7Z','#3c8f3f')+twig},
+tomato:{c:'#e8392b',g:'#8cc152',e:[42,1],b:c=>pa('M30 20C46 13 58 25 57 45 56 63 45 72 30 72S4 63 3 45C2 25 14 13 30 20Z',c)+sha('M30 20C46 13 58 25 57 45 56 63 45 72 30 72 45 58 43 34 30 20Z')+hi('M10 40c-1 9 2 16 6 21'),t:pa('M30 22l-5 10-4-10-12 3 8-9-7-6 11 1 9-7 9 7 11-1-7 6 8 9-12-3-4 10Z','#3c8f3f')+ln('M30 14c0-5 1-8 4-11','#2c6e30',5)},
+cucumber:{c:'#43a047',g:'#9ccc65',e:[32,.82],b:c=>pa(capsule,c)+sha('M30 9c10 0 14 8 14 20v26c0 12-5 19-14 19 7-12 7-52 0-65Z')+ln('M23 52v10M30 55v10M37 50v9','#c5e69b',2.4)+[[21,44],[38,42],[27,48]].map(p=>ci(p[0],p[1],1.4,'#d7f0b4')).join(''),t:ln('M30 10c0-4 2-6 6-8','#2c6e30',5)+pa('M30 11C18 13 12 8 10 2c9-2 17 1 20 9Z','#5dbb46')},
+carrot:{c:'#ff8a1f',g:'#ffc07a',e:[34,.82],b:c=>pa('M30 21c13-3 19 4 17 14-3 16-9 30-17 40C22 65 16 51 13 35 11 25 17 18 30 21Z',c)+sha('M30 21c13-3 19 4 17 14-3 16-9 30-17 40 5-16 6-36 0-54Z')+ln('M20 54l7 1M39 60l-6 1M27 66l5 0','#d8660a',2.4),t:ln('M30 22C27 14 22 9 14 8M30 22C30 12 30 7 30 2M30 22c3-8 8-13 16-14','#3c9a42',6)+ln('M20 11l-3-6M23 13l-7 4M30 9l-5-4M30 9l5-4M40 11l3-6M37 13l7 4','#5dbb46',4)},
+pineapple:{c:'#f5b82e',g:'#a5b84a',e:[42,.86],b:c=>pa('M30 24c14 0 20 11 20 25S42 75 30 75 10 63 10 49s6-25 20-25Z',c)+sha('M30 24c14 0 20 11 20 25S42 75 30 75c9-14 9-37 0-51Z')+ln('M12 42l28 30M11 54l19 20M18 30l30 32M48 42L20 72M49 54L30 74M42 30L12 62','#b9791a',1.8),t:pa('M30 27C18 24 12 16 10 8c8 2 12 5 15 9C23 11 24 5 30 0c6 5 7 11 5 17 3-4 7-7 15-9-2 8-8 16-20 19Z','#3f9a45')+pa('M30 27c-4-8-4-18 0-27 4 9 4 19 0 27Z','#6cc24a')},
+strawberry:{c:'#e8263c',g:'#e6efb0',e:[36,.95],b:c=>pa('M30 74C15 66 3 46 6 30c3-11 14-11 24-7 10-4 21-4 24 7 3 16-9 36-24 44Z',c)+sha('M30 23c10-4 21-4 24 7 3 16-9 36-24 44 10-14 10-36 0-51Z')+[[14,52],[23,60],[38,61],[45,50],[30,68]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="1.5" ry="2.4" fill="#ffe27a"/>`).join(''),t:pa('M30 27l-7 5-3-8-12 1 7-8 8-4 7 1 7-1 8 4 7 8-12-1-3 8Z','#3c8f3f')+ln('M30 14c0-5 1-7 5-10','#2c6e30',5)},
+blueberry:{c:'#4a62c4',g:'#b7d38a',e:[42,1],b:c=>ci(30,46,27,c)+sha('M30 19a27 27 0 0 1 0 54c13-14 13-40 0-54Z')+hi('M9 42c0 8 3 14 7 18'),t:pa('M30 16l5 6 8-1-2 8-11 3-11-3-2-8 8 1Z','#2b3a86')},
+raspberry:{c:'#d9296a',g:'#dfe6a8',e:[38,.95],b:c=>pa('M30 20c16-3 26 6 24 20-2 18-13 30-24 35C19 70 8 58 6 40 4 26 14 17 30 20Z',c)+[[14,54],[24,56],[36,56],[46,54],[19,63],[30,64],[41,63],[30,71]].map(p=>ci(p[0],p[1],5.6,'#fff').replace('/>',' opacity=".22"/>')).join('')+sha('M30 20c16-3 26 6 24 20-2 18-13 30-24 35 10-15 10-39 0-55Z'),t:pa('M30 25l-6 4-3-7-11-1 8-6 12-2 12 2 8 6-11 1-3 7Z','#3c8f3f')+twig},
+lettuce:{c:'#8ed15c',g:'#b9e58a',e:[44,.95],b:c=>pa('M30 8C38 3 47 8 47 16c9 1 12 10 8 17 6 6 4 16-2 20-1 13-12 21-23 21S8 66 7 53C1 49-1 39 5 33 1 26 4 17 13 16c0-8 9-13 17-8Z','#4faa3f')+pa('M30 18c8-5 17 0 17 9 7 5 6 14 1 19-1 13-8 24-18 24s-17-11-18-24c-5-5-6-14 1-19 0-9 9-14 17-9Z',c)+ln('M30 70V56M30 62l-8-6M30 62l8-6','#dff5c2',2.6),t:''},
+zucchini:{c:'#4c8c3a',g:'#a6cf74',e:[38,.82],b:c=>pa('M30 14c8 0 11 8 13 20 3 14 5 40-13 40S14 48 17 34c2-12 5-20 13-20Z',c)+sha('M30 14c8 0 11 8 13 20 3 14 5 40-13 40 7-16 6-44 0-60Z')+ln('M22 54c0 6 1 11 3 15M30 56v14M38 54c0 6-1 11-3 15','#a9d67c',2.2),t:pa('M23 18c-1-6 2-9 2-15h11c0 6 2 9 1 15-4 3-10 3-14 0Z','#86b84c')},
+eggplant:{c:'#6a2f9c',g:'#b79ad0',e:[43,.95],b:c=>pa('M30 14c10 0 13 9 18 22 8 22 0 39-18 39S4 58 12 36C17 23 20 14 30 14Z',c)+sha('M30 14c10 0 13 9 18 22 8 22 0 39-18 39 11-16 10-44 0-61Z')+hi('M13 48c-1 8 1 14 4 18'),t:pa('M30 27l-6 5-4-7-9 1c2-9 8-14 19-14s17 5 19 14l-9-1-4 7Z','#4f9a3e')+twig},
+corn:{c:'#ffd23f',g:'#f3efb4',e:[31,.86],b:c=>pa('M30 3c11 0 16 14 16 34S40 73 30 73 14 57 14 37 19 3 30 3Z',c)+ln('M22 10v52M30 5v60M38 10v52M16 24h28M15 34h30M15 44h30M17 15h26','#e0a21a',1.5)+pa('M30 75C14 74 5 58 8 38c11 5 19 18 22 37Z','#5dbb46')+pa('M30 75c16-1 25-17 22-37-11 5-19 18-22 37Z','#3f9a45'),t:''},
+watermelon:{c:'#2f8f46',g:'#8fcc7a',e:[41,1],b:c=>ci(30,45,28,c)+ln('M14 24c-6 12-6 30 0 42M23 19c-4 14-4 38 0 52M37 19c4 14 4 38 0 52M46 24c6 12 6 30 0 42','#176331',4)+sha('M30 17a28 28 0 0 1 0 56c14-14 14-42 0-56Z'),t:ln('M30 18c0-7 3-10 8-13','#2c6e30',5)+ln('M30 14c-5-5-10-4-12 0s4 5 5 1','#5dbb46',2.6)},
+melon:{c:'#ecc667',g:'#b5cf86',e:[42,1],b:c=>ci(30,46,27,c)+ln('M8 34c14 8 30 8 44 0M4 50c16 9 36 9 52 0M12 63c12 5 24 5 36 0M20 22c-6 16-6 34 0 48M40 22c6 16 6 34 0 48','#fff3cf',1.8)+sha('M30 19a27 27 0 0 1 0 54c13-14 13-40 0-54Z'),t:ln('M30 20c0-7 2-11 8-13','#5b8a3a',6)+ln('M24 11h10','#5b8a3a',4)},
+pumpkin:{c:'#f28a1e',g:'#a3c45f',e:[42,1],b:c=>`<ellipse cx="16" cy="47" rx="14" ry="24" fill="${c}"/><ellipse cx="44" cy="47" rx="14" ry="24" fill="${c}"/>`+sha('M44 23c8 0 14 11 14 24s-6 24-14 24c5-12 5-36 0-48Z')+`<ellipse cx="30" cy="47" rx="14" ry="26" fill="${c}"/>`+ln('M18 25c-6 12-6 32 0 45M42 25c6 12 6 32 0 45','#c9650c',2.4),t:pa('M25 24c1-8-1-12-4-16l10-4c1 7 2 13 5 20Z','#4f8a35')+ln('M33 12c6-6 12-4 12 1','#5dbb46',2.8)},
+peas:{c:'#66bb45',g:'#a5d97c',e:[31,.74],b:c=>pa('M30 5c13 8 17 21 16 35-1 16-7 28-16 35C21 68 15 56 14 40 13 26 17 13 30 5Z',c)+pa('M30 14c7 8 8 17 8 26s-3 20-8 27c-5-7-8-18-8-27s1-18 8-26Z','#3c8f3f')+[[30,48,6.5],[30,60,5],[30,20,5]].map(p=>ci(p[0],p[1],p[2],'#b6e87f')).join('')+ci(30,35,9,'#b6e87f'),t:ln('M30 7c0-3 2-5 6-5','#2c6e30',4)},
+radish:{c:'#df2f63',g:'#f3a7bd',e:[40,.9],b:c=>pa('M30 22c15-2 23 8 22 20-1 13-11 19-17 24-2 2-3 6-5 10-2-4-3-8-5-10C19 61 9 55 8 42 7 30 15 20 30 22Z',c)+pa('M18 60c8 4 16 4 24 0-3 3-6 4-7 6-2 2-3 6-5 10-2-4-3-8-5-10-1-2-4-3-7-6Z','#fff')+sha('M30 22c15-2 23 8 22 20-1 13-11 19-17 24 6-14 5-32-5-44Z')+hi('M13 38c0 6 2 10 5 13'),t:pa('M29 25C14 24 8 12 12 2c10 3 17 11 17 23Z','#4cab50')+pa('M31 25C46 24 52 12 48 2 38 5 31 13 31 25Z','#3f9a45')+pa('M30 24c-5-8-5-16 0-23 5 7 5 15 0 23Z','#6cc24a')},
+onion:{c:'#d3944a',g:'#e8d3a0',e:[45,.95],b:c=>pa('M30 14c1 8 8 11 16 17 14 11 11 37-8 42h-16C3 68 0 42 14 31c8-6 15-9 16-17Z',c)+ln('M27 24C15 34 13 56 23 71M33 24c12 10 14 32 4 47','#a86b28',2.2)+sha('M30 14c1 8 8 11 16 17 14 11 11 37-8 42h-8c12-18 10-42 0-59Z')+ln('M24 73l-2 3M30 73v3M36 73l2 3','#a88a5a',2),t:ln('M29 20C26 12 22 8 18 5M31 20c1-8 3-13 8-17M30 18V2','#5dbb46',4.5)},
+potato:{c:'#cf9f5f',g:'#d8bd8e',e:[36,1],b:c=>pa('M22 8c16-5 32 5 33 24 1 14-4 22-8 32-5 11-25 13-35 4C2 59 6 48 5 36 4 22 10 11 22 8Z',c)+sha('M35 8c13 2 20 12 20 24 1 14-4 22-8 32-3 6-11 10-19 9 18-14 20-46 7-65Z')+[[16,58],[40,62],[46,24],[27,66]].map(p=>`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.6" ry="1.7" fill="#9a6d33"/>`).join(''),t:''},
+broccoli:{c:'#3f9a45',g:'#8cc871',e:[47,.82],b:c=>pa('M20 38h20c-1 12 1 22 5 31-8 6-22 6-30 0 4-9 6-19 5-31Z','#a9d97c')+[[13,30,12],[47,30,12],[21,19,12],[39,19,12],[30,13,11],[30,30,14]].map(p=>ci(p[0],p[1],p[2],c)).join('')+[[14,26],[22,14],[31,9],[40,15],[48,26],[26,26],[36,25]].map(p=>ci(p[0],p[1],3.2,'#7ccb6a')).join(''),t:''},
+lemon:{c:'#ffd83b',g:'#8cc152',e:[41,.98],b:c=>pa('M30 14c3 0 5 2 7 5 13 3 19 13 19 25S50 65 37 68c-2 4-4 6-7 6s-5-2-7-6C10 65 4 56 4 44s6-22 19-25c2-3 4-5 7-5Z',c)+sha('M30 14c3 0 5 2 7 5 13 3 19 13 19 25S50 65 37 68c-2 4-4 6-7 6 13-16 13-44 0-60Z')+hi('M11 40c0 8 2 13 6 17'),t:pa('M31 15C33 4 43 0 54 3 52 13 42 18 31 15Z','#4cab50')+ln('M30 16c0-5 0-8-1-12','#2c6e30',4.5)},
+avocado:{c:'#4b7a36',g:'#8dbd62',e:[33,.86],b:c=>pa('M30 5c12 0 13 12 18 25 9 25 0 45-18 45S3 55 12 30C17 17 18 5 30 5Z',c)+pa('M30 13c8 0 9 9 13 21 7 19 1 34-13 34S10 53 17 34c4-12 5-21 13-21Z','#e3eba0')+ci(30,56,8.5,'#9a5f2c')+ci(27,53,2.4,'#c98d55'),t:ln('M30 7c0-3 1-4 4-5','#2c6e30',4.5)},
+apple:{c:'#e23b36',g:'#a8cf5e',e:[42,1],b:c=>pa('M30 22c6-6 25-6 27 15 2 19-10 36-19 36-4 0-5-2-8-2s-4 2-8 2C13 73 1 56 3 37 5 16 24 16 30 22Z',c)+sha('M30 22c6-6 25-6 27 15 2 19-10 36-19 36-4 0-5-2-8-2 14-14 13-36 0-49Z')+hi('M10 36c-1 10 2 18 6 24'),t:ln('M30 23c0-8 1-13 5-18','#7a4a24',5)+pa('M33 13C37 3 47 2 55 5 52 14 43 18 33 13Z','#4cab50')},
+grapes:{c:'#7b3fa8',g:'#b8d98a',e:[33,.92],b:c=>[[13,27],[30,24],[47,27],[21,39],[39,39],[13,42],[47,42],[30,50],[20,55],[40,55],[30,66]].map(p=>ci(p[0],p[1],10,c)+ci(p[0]+2.5,p[1]+2.5,7,'#000').replace('/>',' opacity=".1"/>')+ci(p[0]-3,p[1]-4,2.2,'#fff').replace('/>',' opacity=".5"/>')).join(''),t:ln('M30 18C30 10 32 6 36 2','#7a4a24',5)+pa('M29 15C20 18 11 14 8 5 18 0 28 4 29 15Z','#4cab50')},
+fig:{c:'#6b3a78',g:'#a9c96f',e:[45,.95],b:c=>pa('M27 10c1-5 5-5 6 0 3 14 24 22 24 41 0 15-12 23-27 23S3 66 3 51C3 32 24 24 27 10Z',c)+sha('M33 10c3 14 24 22 24 41 0 15-12 23-27 23 15-16 14-46 3-64Z')+ln('M18 34c-6 10-6 22-2 32M42 34c6 10 6 22 2 32','#a678b5',2),t:ln('M30 11V3','#5b8a3a',6)},
+pomegranate:{c:'#cf2f45',g:'#d3cf7e',e:[46,1],b:c=>pa('M22 20l-4-15 8 6 4-8 4 8 8-6-4 15Z',c)+ci(30,47,27,c)+sha('M30 20a27 27 0 0 1 0 54c13-14 13-40 0-54Z')+hi('M9 43c0 8 3 14 7 18'),t:ln('M24 20c4 2 8 2 12 0','#8f1c2e',2.6)},
+banana:{c:'#ffd62e',g:'#a9cf55',e:[40,.78],b:c=>pa('M39 4c4-1 7 1 7 4-1 5 1 9 3 15 7 23-6 46-30 50-7 1-11-2-10-7 1-4 5-4 9-7 15-11 18-28 17-43 0-5 1-10 4-12Z',c)+sha('M46 8c-1 5 1 9 3 15 7 23-6 46-30 50-7 1-11-2-10-7 34-3 41-32 37-58Z')+pa('M9 66c-1 5 3 8 10 7l-2-8Z','#7a5a1e')+pa('M39 4c4-1 7 1 7 4l-1 5-9-1c0-4 1-7 3-8Z','#8a9a3a'),t:''},
+passionfruit:{c:'#6a2a6e',g:'#a7cc66',e:[43,1],b:c=>`<ellipse cx="30" cy="47" rx="26" ry="27" fill="${c}"/>`+sha('M30 20c15 0 26 12 26 27S45 74 30 74c13-14 13-40 0-54Z')+hi('M10 43c0 8 2 14 6 18')+[[18,62],[42,64],[30,68],[12,54],[48,52]].map(p=>ci(p[0],p[1],1.6,'#d9a9dd')).join(''),t:ln('M30 21c0-6 1-10 5-14','#2c6e30',5)+pa('M30 16C21 19 12 14 10 5c10-3 19 1 20 11Z','#4cab50')},
+mango:{c:'#ff9d2e',g:'#9cc65a',e:[43,1],b:c=>pa('M26 16c17-4 32 11 31 31C56 64 44 74 29 73 12 72 2 60 4 44 6 29 13 19 26 16Z',c)+pa('M26 16c17-4 32 11 31 31-1 8-4 14-9 19 2-22-6-38-30-47 2-1 5-2 8-3Z','#e8503a')+sha('M36 16c13 3 22 15 21 31C56 64 44 74 29 73c20-12 22-40 7-57Z')+hi('M11 44c-1 8 2 14 6 18'),t:ln('M27 17c0-6 2-9 6-12','#7a4a24',5)+pa('M31 11C36 1 47 1 55 5 51 14 41 17 31 11Z','#4cab50')},
+pitaya:{c:'#e8337f',g:'#a6cf6a',e:[42,.95],b:c=>pa('M30 14c15 0 24 14 24 31S44 74 30 74 6 62 6 45s9-31 24-31Z',c)+pa('M30 24C22 20 19 11 22 2c7 3 11 10 8 22ZM30 24c8-4 11-13 8-22-7 3-11 10-8 22ZM8 36C1 33-1 26 1 19c7 2 11 8 7 17ZM52 36c7-3 9-10 7-17-7 2-11 8-7 17ZM7 60c-6 1-8-4-7-10 6 0 9 4 7 10ZM53 60c6 1 8-4 7-10-6 0-9 4-7 10Z','#7cc04a')+sha('M30 14c15 0 24 14 24 31S44 74 30 74c12-15 12-45 0-60Z'),t:''}
+};
+const shades=(y,s)=>`<g transform="translate(30 ${y}) scale(${s})"><path d="M-27 0h54" stroke="#14245c" stroke-width="4"/><path d="M-23 0h21v5q0 10-10 10T-23 5ZM2 0h21v5q0 10-11 10T2 5Z" fill="#14245c"/><path d="M-18 4l6-1M7 4l6-1" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-10 21q10 10 20 0" stroke="#14245c" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>`;
+/* k: "cool" wears the sunglasses; c: another body color, for a fruit that is still ripening */
+const veg=(id,cool=true,c)=>{const i=IC[id];return i.b(c||i.c)+i.t+(cool?shades(...i.e):'')};
+const vsvg=(id,cool=true,x='')=>`<svg viewBox="0 0 60 78" aria-hidden="true" ${x}>${veg(id,cool)}</svg>`;
+/* the three friends of the logo; the order turns on watering days */
+const trio=(o=0)=>{const f=['tomato','cucumber','carrot'],a=f[o%3],l=f[(o+1)%3],r=f[(o+2)%3];return `<g transform="translate(2 5) rotate(-9 30 60)">${veg(l)}</g><g transform="translate(58 5) rotate(9 30 60)">${veg(r)}</g><g transform="translate(28 17) scale(1.06)">${veg(a)}</g>`};
+/* the catalog. h: name with "the"; k: veg or fruit; f: how it is drawn; d: day each stage starts, then the last day drawn; ev: days between soil checks per stage;
+   sow: first tasks; tm: degrees; gm: days to sprout; pot; sun; x: growing tasks; fl: flowering tasks; pk: picking tasks; cal: [label, month ranges]; pr: its own problems; need: what to get */
+const G={
+pepper:{n:'גמבה',h:'הגמבה',k:'veg',f:'bush',d:[0,14,45,90,125,185]},
+tomato:{n:'עגבנייה',h:'העגבנייה',k:'veg',f:'bush',fc:'#ffd93b',d:[0,8,35,60,85,120],ev:[2,2,2,2,1],sow:['לזרוע 2–3 זרעים בכל עציץ קטן, בעומק 1 ס״מ'],tm:'20–28',gm:'5–10 ימים',pot:'עציץ של 15 ליטר לפחות',sun:'6–8 שעות שמש ביום',x:['להעביר לעציץ גדול ולטמון גם חלק מהגבעול, הוא יוציא שם שורשים','לתקוע מקל ולקשור ברפיון','להוריד את הענפים הקטנים שצומחים בין הגבעול לענף'],fl:['לנער בעדינות ענפים עם פרחים, זה עוזר להאבקה','להשקות באופן קבוע'],pk:['לקטוף כשהפרי אדום כולו ונפרד בקלות','לתמוך בענפים כבדים'],cal:[['זורעים בבית',[1,3]],['יוצאים החוצה',[3,5]],['קוטפים',[5,10]]],pr:[['פרחים ופרי','כתם שחור בתחתית הפרי','ריקבון קצה הפרי, שקשור להשקיה לא סדירה.','להשקות באופן קבוע ולהוריד את הפרי הפגוע.'],['פרחים ופרי','הפרי נסדק','הרבה מים בבת אחת אחרי יובש.','להשקות מעט ובקביעות, ולקטוף פרי בשל בזמן.']],need:['זרעי עגבנייה','מקל תמיכה']},
+cucumber:{n:'מלפפון',h:'המלפפון',k:'veg',f:'vine',d:[0,6,25,40,55,75],ev:[2,2,2,1,1],sow:['לזרוע ישר בעציץ הגדול, בעומק 2 ס״מ, כי השורשים לא אוהבים העברות'],tm:'22–30',gm:'4–8 ימים',pot:'עציץ של 15 ליטר לפחות',sun:'6 שעות שמש לפחות',x:['להוסיף רשת או מקלות לטיפוס','לכוון את הענפים בעדינות למעלה'],fl:['להשקות יותר, המלפפון הוא כמעט כולו מים','לתת לדבורים להגיע לפרחים'],pk:['לקטוף כשהוא ירוק וקשה, באורך 12–18 ס״מ ברוב הזנים','לקטוף כל יום או יומיים, זה מעודד עוד פירות'],cal:[['זורעים',[3,8]],['קוטפים',[5,10]]],pr:[['פרחים ופרי','המלפפון מר','הצמח סבל מיובש או מחום.','להשקות בקביעות, ולתת צל קל בצהריים בימים חמים.'],['פרחים ופרי','המלפפון צהוב','הוא נשאר על הצמח יותר מדי זמן.','להוריד אותו ולקטוף את הבאים מוקדם יותר.']],need:['זרעי מלפפון','רשת או מקלות לטיפוס'],wp:1},
+carrot:{n:'גזר',h:'הגזר',k:'veg',f:'root',lf:'feather',d:[0,14,40,80,110],ev:[1,2,3,3],sow:['לזרוע ישר במקום הקבוע, בעומק חצי ס״מ. גזר לא מעבירים','לזרוע בשורות ולכסות בשכבה דקה'],tm:'12–25',gm:'10–20 ימים',pot:'עציץ או אדנית בעומק 30 ס״מ',sun:'6 שעות שמש, וגם חצי צל בסדר',x:['לדלל: להשאיר גזר אחד כל 5 ס״מ','לנכש עשבים בעדינות','לכסות באדמה אם רואים ראש כתום'],pk:['לבדוק ליד העלים: ראש ברוחב 2 ס״מ אומר שהוא מוכן','להרטיב את האדמה ולשלוף ישר למעלה'],cal:[['זורעים',[9,12],[1,3]],['קוטפים',[12,12],[1,6]]],pr:[['שורש','הגזר מפוצל או עקום','היו אבנים או גושים באדמה, או שהעבירו אותו.','לזרוע באדמה רכה ועמוקה, ישר במקום הקבוע.'],['שורש','הראש של הגזר ירוק','השמש הגיעה אליו.','לכסות את הראש באדמה. את החלק הירוק חותכים, הוא מר.']],need:['זרעי גזר','אדמה רכה בלי אבנים'],nofeed:1},
+lettuce:{n:'חסה',h:'החסה',k:'veg',f:'leafy',d:[0,7,25,45,62],ev:[1,1,1,1],sow:['לפזר זרעים וכמעט לא לכסות, הם צריכים קצת אור'],tm:'10–22',gm:'4–10 ימים',pot:'עציץ של 5 ליטר',sun:'3–5 שעות שמש, עם צל בצהריים',x:['להשאיר 20–25 ס״מ בין ראש לראש','לשמור על אדמה לחה כל הזמן'],pk:['לקטוף עלים חיצוניים, והאמצע ימשיך לגדול','או לחתוך את כל הראש מעל האדמה'],cal:[['זורעים',[9,12],[1,3]],['קוטפים',[11,12],[1,5]]],pr:[['עלים','החסה מרה ומתארכת','חם לה והיא מתחילה לפרוח.','לקטוף מהר, ולזרוע את הבאה במקום קריר יותר.'],['עלים','חורים גדולים ושביל מבריק','חלזונות שיוצאים בלילה.','לאסוף אותם ביד בערב ולהשקות בבוקר במקום בערב.']],need:['זרעי חסה']},
+zucchini:{n:'קישוא',h:'הקישוא',k:'veg',f:'vine',d:[0,7,25,40,50,70],ev:[2,2,2,1,1],sow:['לזרוע 2 זרעים במקום הקבוע, בעומק 2–3 ס״מ'],tm:'20–30',gm:'5–10 ימים',pot:'עציץ של 30 ליטר',sun:'6–8 שעות שמש',x:['להשאיר צמח אחד בעציץ, הוא תופס הרבה מקום'],fl:['אם אין דבורים: להעביר אבקה במכחול מפרח זכר לפרח נקבה (זה עם קישוא קטן מאחוריו)'],pk:['לקטוף באורך 15–20 ס״מ','לבדוק כל יום, הוא גדל מהר מאוד'],cal:[['זורעים',[3,8]],['קוטפים',[5,10]]],pr:[['פרחים ופרי','הקישוא הקטן נרקב','הפרח לא הואבק.','להאביק ביד בבוקר, כשהפרחים פתוחים.']],need:['זרעי קישוא','מכחול קטן להאבקה'],wp:1},
+eggplant:{n:'חציל',h:'החציל',k:'veg',f:'bush',fc:'#c79be8',d:[0,12,45,75,100,140],ev:[2,2,3,2,2],sow:['לזרוע בבית 2–3 זרעים בעציץ קטן, בעומק 1 ס״מ'],tm:'24–30',gm:'8–14 ימים',pot:'עציץ של 20 ליטר',sun:'6–8 שעות שמש, הוא אוהב חום',x:['להוציא החוצה רק כשהלילות חמים, מעל 15 מעלות בערך','לתקוע מקל תמיכה'],fl:['לנער בעדינות את הענפים','להשקות באופן קבוע'],pk:['לקטוף כשהקליפה סגולה ומבריקה. קליפה עמומה אומרת שהוא בשל מדי','לחתוך במספריים, לעוקץ יש קוצים'],cal:[['זורעים בבית',[1,3]],['יוצאים החוצה',[4,5]],['קוטפים',[6,11]]],pr:[['עלים','נקודות בהירות וקורים דקים','אקריות, שאוהבות חום ויובש.','לשטוף את העלים מלמטה במים ולחזור על זה כל כמה ימים.']],need:['זרעי חציל','מקל תמיכה']},
+corn:{n:'תירס',h:'התירס',k:'veg',f:'corn',d:[0,8,30,55,75,98],ev:[2,2,2,1,1],sow:['לזרוע בעומק 3 ס״מ, כמה שורות קצרות זו ליד זו ולא שורה אחת'],tm:'18–30',gm:'6–10 ימים',pot:'ערוגה, או עציץ גדול מאוד של 40 ליטר',sun:'8 שעות שמש',x:['להשאיר 25–30 ס״מ בין צמחים','לערום קצת אדמה סביב הגבעול, שלא ייפול'],fl:['לנער את הנוצה למעלה, כדי שהאבקה תיפול על השערות של הקלחים'],pk:['לקטוף כשהשערות חומות, וגרגר שלוחצים עליו מוציא נוזל לבן','לאכול מהר, המתיקות יורדת אחרי הקטיף'],cal:[['זורעים',[3,7]],['קוטפים',[6,10]]],pr:[['פרחים ופרי','חסרים גרגרים בקלח','ההאבקה לא הייתה מלאה.','לגדל לפחות 9 צמחים קרובים ולנער את הנוצות.']],need:['זרעי תירס','מקום לכמה צמחים'],wp:1},
+onion:{n:'בצל',h:'הבצל',k:'veg',f:'root',lf:'spear',d:[0,12,50,130,165],ev:[2,2,3,4],sow:['לזרוע בעומק 1 ס״מ, או לשתול בצלצולים קטנים כשהקצה בחוץ'],tm:'12–25',gm:'8–14 ימים',pot:'אדנית בעומק 20 ס״מ',sun:'6 שעות שמש לפחות',x:['להשאיר 10 ס״מ בין בצלים','לנכש עשבים, הבצל לא אוהב תחרות'],pk:['כשהעלים מצהיבים ונופלים, להפסיק להשקות','להוציא ולייבש במקום מוצל ומאוורר שבועיים'],cal:[['זורעים',[9,11]],['אוספים',[4,6]]],pr:[['שורש','הבצל נשאר קטן','צפוף לו, או שזרעו מאוחר.','לדלל ל-10 ס״מ ולזרוע בסתיו.'],['שורש','הבצל רך ונרקב','יותר מדי מים בסוף הגידול.','להפסיק להשקות כשהעלים נופלים.']],need:['זרעי בצל או בצלצולים'],nofeed:1},
+potato:{n:'תפוח אדמה',h:'תפוח האדמה',k:'veg',f:'root',lf:'bush',d:[0,18,40,90,120],ev:[3,3,2,4],first:'פקעת באדמה',sow:['לקחת תפוח אדמה עם עיניים שהתחילו לנבוט. עדיף פקעות זריעה','לשתול בעומק 10 ס״מ, העיניים כלפי מעלה'],tm:'14–24',gm:'14–25 ימים',pot:'עציץ או שק של 40 ליטר',sun:'6 שעות שמש',x:['לכסות את הגבעול באדמה ככל שהוא גדל','לוודא שאף פקעת לא רואה שמש'],pk:['לחכות שהעלים יצהיבו, ואז עוד שבועיים','לחפור בעדינות בידיים'],cal:[['שותלים',[1,3],[8,9]],['אוספים',[4,6],[11,12]]],pr:[['שורש','תפוח האדמה ירוק','הוא היה בשמש, ונוצר בו סולנין, חומר רעיל.','לא לאכול תפוח אדמה ירוק. לכסות את האחרים באדמה.']],need:['פקעות זריעה','עציץ או שק עמוק']},
+broccoli:{n:'ברוקולי',h:'הברוקולי',k:'veg',f:'leafy',d:[0,8,35,75,98],ev:[2,2,2,2],sow:['לזרוע 2–3 זרעים בעציץ קטן, בעומק 1 ס״מ'],tm:'12–25',gm:'5–10 ימים',pot:'עציץ של 20 ליטר לצמח',sun:'6 שעות שמש, במזג אוויר קריר',x:['להשאיר 40 ס״מ בין צמחים','להציץ מתחת לעלים ולאסוף זחלים'],pk:['לחתוך כשהראש ירוק וסגור, לפני שרואים פרחים צהובים','להשאיר את הצמח, יצמחו ראשים קטנים בצד'],cal:[['זורעים',[8,11]],['קוטפים',[11,12],[1,4]]],pr:[['עלים','הרבה חורים בעלים','זחלים ירוקים של פרפר לבן.','לאסוף אותם ביד ולכסות את הצמח ברשת דקה.'],['פרחים ופרי','הראש נפתח לפרחים צהובים','חם לו, או שחיכו יותר מדי.','לקטוף מיד, עדיין אפשר לאכול.']],need:['זרעי ברוקולי','רשת דקה נגד זחלים']},
+radish:{n:'צנונית',h:'הצנונית',k:'veg',f:'root',lf:'broad',d:[0,5,14,25,34],ev:[1,1,1,1],sow:['לזרוע ישר במקום הקבוע, בעומק 1 ס״מ'],tm:'10–25',gm:'3–7 ימים',pot:'אדנית בעומק 15 ס״מ',sun:'4–6 שעות שמש',x:['לדלל: צנונית אחת כל 4 ס״מ','לשמור על אדמה לחה, יובש עושה אותה חריפה'],pk:['לשלוף כשהיא ברוחב 2–3 ס״מ','לא לחכות, צנונית זקנה נהיית ספוגית'],cal:[['זורעים',[9,12],[1,4]],['אוספים',[10,12],[1,5]]],pr:[['שורש','יש רק עלים ואין צנונית','צפוף, חם מדי, או חסרה שמש.','לדלל, ולזרוע בעונה קרירה במקום מואר.']],need:['זרעי צנונית'],nofeed:1},
+pumpkin:{n:'דלעת',h:'הדלעת',k:'veg',f:'vine',big:1,d:[0,8,30,50,70,120],ev:[2,2,2,2,2],sow:['לזרוע 2 זרעים במקום הקבוע, בעומק 3 ס״מ'],tm:'20–30',gm:'6–10 ימים',pot:'ערוגה, או מכל של 50 ליטר',sun:'6–8 שעות שמש',x:['לתת לה הרבה מקום, הענפים זוחלים כמה מטרים'],fl:['להאביק ביד בבוקר אם אין דבורים'],pk:['לקטוף כשהקליפה קשה מאוד והגבעול מתייבש','להשאיר עליה כמה ס״מ של גבעול'],cal:[['זורעים',[3,6]],['קוטפים',[7,11]]],pr:[['פרחים ופרי','הדלעת הקטנה נושרת','הפרח לא הואבק.','להאביק במכחול מפרח זכר לפרח נקבה.']],need:['זרעי דלעת','הרבה מקום'],wp:1},
+peas:{n:'אפונה',h:'האפונה',k:'veg',f:'vine',fc:'#ffffff',sm:.62,d:[0,10,30,50,65,88],ev:[2,2,2,2,2],sow:['לזרוע ישר במקום הקבוע, בעומק 3 ס״מ, זרע כל 5 ס״מ'],tm:'10–20',gm:'7–14 ימים',pot:'אדנית של 10 ליטר',sun:'4–6 שעות שמש, במזג אוויר קריר',x:['להוסיף רשת או ענפים לטיפוס'],fl:['להשקות באופן קבוע'],pk:['לקטוף כשהתרמילים מלאים ועדיין ירוקים','לקטוף כל יומיים, כדי שיצמחו עוד'],cal:[['זורעים',[10,12],[1,1]],['קוטפים',[1,4]]],pr:[['פרחים ופרי','אין תרמילים','חם מדי בזמן הפריחה.','לזרוע בסתיו או בתחילת החורף.']],need:['זרעי אפונה','רשת לטיפוס'],nofeed:1,wp:1},
+strawberry:{n:'תות שדה',h:'תות השדה',k:'fruit',f:'low',d:[0,14,40,75,100,135],ev:[1,2,2,2,1],buy:'שתיל',sow:['לשתול שתיל כך שהלב שלו בגובה האדמה, לא מתחתיה'],tm:'10–24',gm:'שבועיים בערך',pot:'עציץ של 5 ליטר לשתיל',sun:'6 שעות שמש',x:['לגזור שלוחות ארוכות, הן לוקחות כוח מהפרי','לשים קש או עלים יבשים מתחת'],fl:['לתת לדבורים להגיע, או לעבור עם מכחול רך בין הפרחים'],pk:['לקטוף כשהתות אדום כולו. אחרי הקטיף הוא לא ממשיך להבשיל','לגזור עם קצת עוקץ'],cal:[['שותלים',[9,11]],['קוטפים',[12,12],[1,5]]],pr:[['פרחים ופרי','עובש אפור על התות','הפרי נגע באדמה רטובה.','להוריד את הפגועים, לשים קש מתחת ולהשקות רק את האדמה.']],need:['שתילי תות','קש לכיסוי האדמה']},
+blueberry:{n:'אוכמניות',h:'האוכמניות',k:'fruit',f:'bush',fc:'#ffffff',sm:.42,many:1,yng:1,d:[0,30,90,365,420,470],ev:[2,2,2,2,1],buy:'שתיל',sow:['לקנות שתיל מזן שמתאים לחורף חם','לשתול באדמה חומצית מיוחדת, pH בערך 4.5–5.5'],tm:'15–25',gm:'חודש בערך',pot:'עציץ של 30 ליטר עם אדמה חומצית',sun:'4–6 שעות, עם צל בצהריים בקיץ',x:['להשקות במי גשם כשאפשר, מי ברז מעלים את ה-pH','בשנה הראשונה להוריד את רוב הפרחים, שהשיח יתחזק'],fl:['שני שיחים מזנים שונים נותנים יותר פרי'],pk:['לחכות כמה ימים אחרי שהפרי כחול, ואז הוא מתוק','לקטוף בגלגול עדין של האצבע'],cal:[['שותלים',[11,12],[1,2]],['קוטפים',[4,6]]],pr:[['עלים','עלים צהובים עם עורקים ירוקים','האדמה לא מספיק חומצית.','להוסיף דשן לצמחים חובבי חומצה, לפי האריזה.']],need:['שתיל אוכמניות','אדמה חומצית'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנה ויותר.'},
+raspberry:{n:'פטל',h:'הפטל',k:'fruit',f:'bush',fc:'#ffffff',sm:.46,many:1,yng:1,d:[0,30,90,330,390,440],ev:[2,2,2,2,1],buy:'שתיל',sow:['לשתול שתיל ולקצר את הענפים ל-30 ס״מ'],tm:'12–25',gm:'חודש בערך',pot:'עציץ של 25 ליטר',sun:'4–6 שעות, עם צל בצהריים בקיץ',x:['לקשור את הענפים לחוטים או למקלות','ללבוש כפפות, יש קוצים'],fl:['להשקות באופן קבוע'],pk:['לקטוף כשהפרי נפרד בקלות מהאמצע הלבן','אחרי הקטיף לגזור ענפים שכבר נתנו פרי'],cal:[['שותלים',[11,12],[1,2]],['קוטפים',[5,10]]],pr:[['עלים','קצוות העלים שרופים','שמש חזקה או רוח חמה.','להעביר לצל בצהריים ולהשקות בבוקר.']],need:['שתיל פטל','מקלות או חוטים','כפפות'],yr:'בדרך כלל פרי ראשון מגיע בשנה השנייה.'},
+pineapple:{n:'אננס',h:'האננס',k:'fruit',f:'pine',d:[0,45,180,540,700,850],ev:[5,5,6,6,6],first:'הכתר באדמה',sec:'משתרש',sow:['לסובב ולהוריד את הכתר הירוק מאננס טרי','להוריד את העלים התחתונים ולייבש 3–7 ימים','לשתול בעומק 3 ס״מ באדמה שמתנקזת טוב'],tm:'20–30',gm:'6–8 שבועות',pot:'עציץ של 15–20 ליטר',sun:'6 שעות אור, והגנה מקור מתחת ל-10 מעלות',x:['להשקות מעט, רק כשהאדמה יבשה','להכניס הביתה בחורף'],fl:['סבלנות: מהפריחה ועד אננס עוברים בערך חצי שנה'],pk:['לקטוף כשהוא מצהיב מלמטה ומריח מתוק','הכתר החדש? אפשר לשתול אותו שוב'],cal:[['שותלים',[4,9]],['קוטפים',[6,9]]],pr:[['אדמה','הכתר נרקב','לא ייבשו אותו מספיק, או שיש יותר מדי מים.','להתחיל עם כתר חדש, לייבש שבוע ולהשקות מעט.'],['פרחים ופרי','הוא גדול ולא פורח','לפעמים זה לוקח יותר משנתיים.','לשמור על חום ואור. יש שמים לידו תפוח בשל בתוך שקית, לשבוע.']],need:['אננס טרי עם כתר ירוק'],yr:'מהשתילה ועד אננס עוברות בערך שנתיים עד שלוש.'},
+watermelon:{n:'אבטיח',h:'האבטיח',k:'fruit',f:'vine',big:1,d:[0,8,30,50,70,105],ev:[2,2,2,2,2],sow:['לזרוע 2 זרעים במקום הקבוע, בעומק 2–3 ס״מ'],tm:'25–32',gm:'5–10 ימים',pot:'ערוגה, או מכל של 40 ליטר',sun:'8 שעות שמש',x:['לתת מקום לזחול, 2–3 מטר'],fl:['להאביק ביד בבוקר אם אין דבורים','להשאיר 1–2 פירות על צמח'],pk:['לבדוק: הקנוקנת ליד הפרי יבשה והכתם בבטן צהוב','להשקות פחות בשבוע האחרון'],cal:[['זורעים',[3,5]],['קוטפים',[6,9]]],pr:[['פרחים ופרי','האבטיח לא מתוק','קטפו מוקדם, או השקו הרבה בסוף.','לחכות לכתם צהוב ולהפחית מים לפני הקטיף.']],need:['זרעי אבטיח','הרבה מקום ושמש'],wp:1},
+melon:{n:'מלון',h:'המלון',k:'fruit',f:'vine',big:1,d:[0,7,30,48,65,100],ev:[2,2,2,2,2],sow:['לזרוע 2 זרעים במקום הקבוע, בעומק 2 ס״מ'],tm:'24–30',gm:'5–8 ימים',pot:'עציץ של 30 ליטר',sun:'8 שעות שמש',x:['לתת לזחול או לטפס על רשת חזקה'],fl:['להאביק ביד בבוקר אם אין דבורים'],pk:['לקטוף כשיש ריח מתוק והוא כמעט נפרד לבד','להשקות פחות בשבוע האחרון'],cal:[['זורעים',[3,5]],['קוטפים',[6,9]]],pr:[['פרחים ופרי','המלון נרקב מלמטה','הוא שוכב על אדמה רטובה.','לשים מתחתיו קרטון או קש.']],need:['זרעי מלון','רשת או מקום לזחול'],wp:1},
+lemon:{n:'לימון',h:'הלימון',k:'fruit',f:'tree',fc:'#ffffff',d:[0,30,120,365,480,680],ev:[2,3,4,3,4],buy:'שתיל',sow:['לקנות שתיל מורכב במשתלה, הוא נותן פרי מוקדם יותר','לשתול כך שמקום ההרכבה נשאר מעל האדמה'],tm:'15–30',gm:'חודש בערך',pot:'עציץ של 40 ליטר, או בגינה',sun:'6–8 שעות שמש',x:['להוריד ענפים שצומחים מתחת למקום ההרכבה','לתת דשן להדרים לפי האריזה'],fl:['הרבה פרחים נושרים, זה טבעי','להשקות באופן קבוע'],pk:['לקטוף כשהקליפה צהובה והלימון כבד ביד','לגזור, לא למשוך'],cal:[['שותלים',[3,5],[9,10]],['פורח',[3,4]],['קוטפים',[11,12],[1,3]]],pr:[['עלים','עלים צעירים מסולסלים עם שבילים','זחל קטן בשם מנהרן ההדרים.','בעץ גדול אפשר להתעלם. בשתיל צעיר להוריד עלים פגועים.'],['עלים','עלים צהובים עם עורקים ירוקים','חסר ברזל.','להוסיף כילאט ברזל לפי האריזה.']],need:['שתיל לימון מורכב','דשן להדרים'],yr:'שתיל מורכב נותן בדרך כלל פרי אחרי שנה עד שלוש.'},
+avocado:{n:'אבוקדו',h:'האבוקדו',k:'fruit',f:'tree',pit:1,fc:'#eef0a0',d:[0,45,100,1500,1620,1900],ev:[2,2,3,4,4],first:'הגלעין באדמה',sow:['לשטוף גלעין של אבוקדו בשל','לשתול כשהקצה הרחב למטה והשליש העליון בחוץ'],tm:'20–28',gm:'4–8 שבועות',pot:'עציץ של 10 ליטר, ובהמשך 50 ליטר או גינה',sun:'הרבה אור, והגנה משמש ישירה כשהוא צעיר',x:['לקצץ את הקצה בגובה 30 ס״מ, כדי שיתפצל','להגן מקור בחורף הראשון'],fl:['שני עצים מזנים שונים עוזרים להאבקה'],pk:['לקטוף כשהוא גדול, הוא מתרכך רק אחרי הקטיף','להשאיר על השולחן עד שהוא רך'],cal:[['שותלים גלעין',[3,10]],['קוטפים',[9,12],[1,4]]],pr:[['עלים','קצוות חומים ויבשים','מליחות במים או אוויר יבש.','פעם בחודש להשקות הרבה, עד שיוצאים מים מלמטה.']],need:['גלעין של אבוקדו בשל'],yr:'מגלעין עוברות 5–10 שנים עד פרי, אם בכלל. עץ מורכב ממשתלה מהיר יותר.'},
+apple:{n:'תפוח',h:'התפוח',k:'fruit',f:'tree',fc:'#ffe3ec',d:[0,60,180,730,800,950],ev:[3,3,3,3,3],buy:'שתיל',sow:['לקנות שתיל מזן שמתאים לחורף חם, למשל ענה','לשתול בחורף, כשהעץ בלי עלים','מקום ההרכבה נשאר מעל האדמה'],tm:'10–25',gm:'חודש עד חודשיים, כשמגיע האביב',pot:'עציץ של 50 ליטר, או בגינה',sun:'6–8 שעות שמש',x:['לקשור לסמוכה חזקה','לגזום קצת בכל חורף'],fl:['רוב הזנים צריכים זן אחר לידם להאבקה','להשקות באופן קבוע'],pk:['לקטוף כשהתפוח נפרד בסיבוב קל','לדלל כשהפירות קטנים: תפוח אחד מכל קבוצה'],cal:[['שותלים',[12,12],[1,2]],['פורח',[3,4]],['קוטפים',[6,9]]],pr:[['פרחים ופרי','יש תולעת בתפוח','זחל של עש התפוח.','לאסוף פירות שנפלו, ולעטוף תפוחים קטנים בשקיות נייר.']],need:['שתיל תפוח','סמוכה'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנתיים-שלוש.'},
+grapes:{n:'ענבים',h:'הענבים',k:'fruit',f:'vine',fc:'#e6efb0',d:[0,60,150,480,540,640],ev:[3,3,3,3,3],buy:'שתיל',sow:['לשתול שתיל גפן בחורף, כשהוא בלי עלים','לקצר לשתי עיניים מעל האדמה'],tm:'10–30',gm:'חודש עד חודשיים, כשמגיע האביב',pot:'עציץ של 40 ליטר, או בגינה',sun:'7–8 שעות שמש',x:['להוסיף סורג או חוטים לטיפוס','לבחור ענף אחד חזק ולכוון אותו למעלה'],fl:['הפרחים ירוקים וקטנטנים, קל לפספס אותם','להוריד כמה עלים כדי שתיכנס שמש'],pk:['לטעום: ענבים לא ממשיכים להבשיל אחרי הקטיף','לגזור את כל האשכול','להרחיק מכלבים, ענבים רעילים להם'],cal:[['שותלים',[12,12],[1,2]],['פורח',[4,5]],['קוטפים',[6,9]]],pr:[['פרחים ופרי','ציפורים וצרעות אוכלות','הענבים מתוקים והן יודעות.','לכסות את האשכולות ברשת או בשקיות נייר.']],need:['שתיל גפן','סורג או חוטים'],yr:'בדרך כלל אשכולות ראשונים מגיעים בשנה השנייה או השלישית.',wp:1},
+fig:{n:'תאנה',h:'התאנה',k:'fruit',f:'tree',nb:1,fn:'פגות קטנות',d:[0,60,180,500,540,650],ev:[3,3,4,3,3],buy:'שתיל',sow:['לשתול שתיל או ייחור בחורף, כשהוא בלי עלים'],tm:'10–30',gm:'חודש עד חודשיים, כשמגיע האביב',pot:'עציץ של 40 ליטר, או בגינה',sun:'6–8 שעות שמש',x:['לגזום בחורף כדי שהעץ יישאר נמוך','ללבוש כפפות, המיץ הלבן מגרה את העור'],fl:['הפרחים של התאנה מסתתרים בתוך הפרי, אז רואים ישר תאנים קטנות','להשקות באופן קבוע'],pk:['לקטוף כשהתאנה רכה ומתכופפת כלפי מטה','לאכול מהר, היא לא נשמרת הרבה'],cal:[['שותלים',[12,12],[1,2]],['קוטפים',[6,9]]],pr:[['פרחים ופרי','התאנים נושרות לפני הזמן','יובש או שינוי חד בהשקיה.','להשקות בקביעות ולכסות את האדמה בקש.']],need:['שתיל תאנה','כפפות'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנה-שנתיים.'},
+pomegranate:{n:'רימון',h:'הרימון',k:'fruit',f:'tree',fc:'#ff6a3d',d:[0,60,180,730,790,940],ev:[3,3,4,3,3],buy:'שתיל',sow:['לשתול שתיל בחורף, כשהוא בלי עלים','להשקות היטב ולהדק את האדמה סביבו'],tm:'10–32',gm:'חודש עד חודשיים, כשמגיע האביב',pot:'עציץ של 40 ליטר, או בגינה',sun:'8 שעות שמש',x:['להוריד נצרים שצומחים מהבסיס','ללבוש כפפות, יש קוצים'],fl:['הפרחים כתומים-אדומים, וחלק מהם נושרים. זה טבעי'],pk:['לקטוף כשהקליפה צבועה והרימון כבד','לגזור קרוב לעוקץ, לא למשוך'],cal:[['שותלים',[12,12],[1,2]],['פורח',[4,6]],['קוטפים',[8,11]]],pr:[['פרחים ופרי','הרימון נסדק','השקיה לא סדירה, או גשם אחרי יובש.','להשקות בקביעות, ולקטוף לפני הגשמים החזקים.']],need:['שתיל רימון','כפפות'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנתיים-שלוש.'},
+banana:{n:'בננה',h:'הבננה',k:'fruit',f:'banana',d:[0,30,120,360,400,500],ev:[2,2,2,1,1],buy:'שתיל',sow:['לקנות שתיל מזן ננסי, הוא מתאים גם לעציץ','לשתול כשכבר חם, באדמה עשירה בקומפוסט'],tm:'22–32',gm:'שבועיים עד חודש',pot:'עציץ של 60 ליטר, או בגינה',sun:'6–8 שעות שמש, במקום מוגן מרוח',x:['להשקות הרבה, במיוחד בקיץ','להשאיר רק חוטר אחד ליד הצמח'],fl:['יוצא פרח סגול גדול שתלוי למטה, ומעליו מופיעות הבננות','לתמוך בצמח, האשכול כבד'],pk:['לחתוך את האשכול כשהבננות עבות ועדיין ירוקות','להבשיל בבית, תלוי במקום מוצל'],cal:[['שותלים',[4,8]],['קוטפים',[8,12]]],pr:[['עלים','העלים קרועים','רוח. זה לא מפריע לצמח.','להעביר למקום מוגן יותר אם אפשר.'],['עלים','העלים משחירים בחורף','קר לו, מתחת ל-10 מעלות בערך.','להגן בכיסוי בלילות קרים ולהשקות פחות.']],need:['שתיל בננה ננסית','קומפוסט'],yr:'מהשתילה ועד בננות עוברות בערך שנה עד שנה וחצי.'},
+passionfruit:{n:'פסיפלורה',h:'הפסיפלורה',k:'fruit',f:'vine',fc:'#cdb7f2',d:[0,30,120,300,330,410],ev:[2,2,2,2,2],buy:'שתיל',sow:['לשתול שתיל ליד גדר או סורג','לוודא שהאדמה מתנקזת טוב'],tm:'18–30',gm:'שבועיים עד חודש',pot:'עציץ של 40 ליטר, או בגינה',sun:'6 שעות שמש לפחות',x:['לכוון את הענפים על הגדר או הסורג','לגזום בסוף החורף, הפרי בא על ענפים חדשים'],fl:['אם אין דבורים: להעביר אבקה במכחול בצהריים','יש זנים שצריכים צמח שני להאבקה'],pk:['לאסוף פירות שנפלו לבד, הם בשלים','קליפה מקומטת אומרת שהיא מתוקה יותר'],cal:[['שותלים',[3,9]],['קוטפים',[7,12]]],pr:[['פרחים ופרי','יש פרחים ואין פרי','הפרחים לא הואבקו.','להאביק במכחול, או לשתול לידה זן נוסף.']],need:['שתיל פסיפלורה','גדר או סורג'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנה בערך.'},
+mango:{n:'מנגו',h:'המנגו',k:'fruit',f:'tree',fc:'#fff0b8',d:[0,45,150,730,800,930],ev:[2,3,4,3,3],buy:'שתיל',sow:['לקנות שתיל מורכב, עץ מגרעין לוקח הרבה שנים','לשתול כשחם, מקום ההרכבה נשאר מעל האדמה'],tm:'22–34',gm:'חודש עד חודש וחצי',pot:'עציץ של 50 ליטר, או בגינה',sun:'8 שעות שמש',x:['להגן מקור בחורפים הראשונים','ללבוש כפפות, השרף מגרה את העור'],fl:['בשנתיים הראשונות להוריד פרחים, שהעץ יתחזק'],pk:['לקטוף כשיש ריח מתוק והפרי קצת רך','להיזהר מהשרף ליד העוקץ'],cal:[['שותלים',[4,8]],['פורח',[2,4]],['קוטפים',[7,10]]],pr:[['פרחים ופרי','הפרחים מכוסים אבקה לבנה','קימחון, שמופיע באביב לח.','לאוורר ולהוריד ענפים נגועים. ריסוס רק לפי התווית, ורק מבוגר.']],need:['שתיל מנגו מורכב','כפפות'],yr:'בדרך כלל פרי ראשון מגיע אחרי שנתיים עד ארבע.'},
+pitaya:{n:'פיטאיה',h:'הפיטאיה',k:'fruit',f:'cactus',fc:'#ffffff',d:[0,30,150,540,580,640],ev:[5,5,5,4,4],buy:'ייחור',first:'הייחור נקלט',sec:'גבעולים חדשים',how0:'מעט. זה קקטוס, והוא נרקב באדמה רטובה.',sow:['לקחת ייחור של 30 ס״מ ולייבש שבוע במקום מוצל','לשתול בעומק 5 ס״מ באדמה לקקטוסים'],tm:'18–32',gm:'חודש בערך',pot:'עציץ של 30 ליטר עם עמוד חזק',sun:'5–6 שעות שמש, עם צל בצהריים בקיץ',x:['לקשור את הגבעול לעמוד','לקצץ את הקצה כשהוא מגיע לראש העמוד, כדי שיתפצל'],fl:['הפרח ענק, לבן, ונפתח רק בלילה אחד','להאביק במכחול בלילה. יש זנים שצריכים אבקה מצמח אחר'],pk:['לקטוף כמה ימים אחרי שהקליפה הופכת ורודה','לגזור קרוב לגבעול'],cal:[['שותלים',[4,9]],['קוטפים',[7,11]]],pr:[['עלים','הגבעול רך וחום','יותר מדי מים.','לחתוך את החלק הרך, לייבש ולשתול מחדש באדמה יבשה.'],['עלים','הגבעול צהוב','כוויה משמש חזקה.','להוסיף צל בשעות הצהריים.']],need:['ייחור פיטאיה','עמוד תמיכה','אדמה לקקטוסים'],nofeed:1,yr:'בדרך כלל פרי ראשון מגיע אחרי שנה וחצי עד שלוש.'}
+};
+const rootish=p=>p.f==='root'||p.f==='leafy';
+/* pepper has its own hand-written stages below */
+/* the five stages (four for roots and leaves) as the guide shows them */
+function stagesOf(id){const p=G[id];if(id==='pepper')return S0;
+ const roots=rootish(p),bought=p.buy,wait='לשמור על חום, בערך '+p.tm+' מעלות',st=[],feed=p.nofeed?[]:['לדשן פעם בשבועיים, לפי המינון שעל האריזה'];
+ const inside=/בבית|עציץ קטן/.test(p.sow[0]);
+ st.push({n:p.first||(bought?'השתיל נקלט':'זרעים באדמה'),every:p.ev[0],todo:[...p.sow,wait,bought?'להשקות היטב מיד אחרי השתילה':'לשמור על אדמה לחה, לא בוצית'],
+  where:bought?`${p.pot}. ${p.sun}.`:inside?`בבית, במקום חמים, בערך ${p.tm} מעלות. ברגע שנובט מעבירים לאור.`:`${p.pot}. מקום עם ${p.tm} מעלות בערך.`,
+  how:p.how0?p.how0:p.f==='pine'?'מעט מאוד. כתר רטוב מדי נרקב.':bought?'להשקות ליד הגבעול עד שיוצאים מים מלמטה.':'בעדינות, עם מרסס או משפך דק. לחה כמו ספוג סחוט.',next:bought?`רואים ${p.sec||'עלים חדשים'}. זה לוקח ${p.gm}.`:p.f==='pine'?`העלים במרכז מתחילים לגדול. זה לוקח ${p.gm}.`:`רואים נבט ירוק. זה לוקח ${p.gm}.`});
+ st.push({n:p.sec||(bought?'עלים חדשים':'נבטים'),every:p.ev[1],todo:bought||p.f==='pine'||p.pit?['לסובב את העציץ כל כמה ימים','להוריד עלים יבשים']:['להשאיר את הנבטים החזקים ולגזור את הצפופים','לתת הרבה אור, אחרת הם נמתחים ונחלשים','לרוקן מים שנשארים בצלחת'],where:`במקום מואר. ${p.sun}.`,how:'מעט מים ליד הגבעול, לא על העלים.',next:'יש כמה זוגות עלים חזקים.'});
+ st.push({n:'הצמח גדל',every:p.ev[2],todo:[...p.x,...(/להעביר|ערוגה/.test(p.x[0])||p.wp||roots?[]:[`לוודא שיש מקום לשורשים: ${p.pot}`]),...feed],where:`${p.pot}. ${p.sun}.`,how:p.ev[2]>3?'להשקות טוב, ואז לחכות שהאדמה תתייבש.':'להשקות טוב ליד הגבעול, ולחכות שהשכבה העליונה תתייבש.',next:roots?'הגיע הגודל שכתוב בשלב הבא.':p.f==='corn'?'רואים נוצה למעלה ושערות על הקלחים.':p.nb?'מופיעים פירות קטנטנים.':'מופיעים פרחים.'});
+ if(!roots)st.push({n:p.fn||'פורח',every:p.ev[3],todo:[...p.fl,...feed],where:`${p.sun}. בחום כבד כדאי צל בצהריים.`,how:'באופן קבוע. יובש וחום גורמים לפרחים ליפול.',next:p.nb?'הפירות הקטנים גדלים.':'במקום הפרחים מופיע פרי קטן.'});
+ st.push({n:roots?'מוכן לקטיף':'יש פרי',every:p.ev[p.ev.length-1],todo:p.pk,where:'להשאיר באותו מקום.',how:roots?'קצת פחות מים לקראת הקטיף.':'לבדוק לעתים קרובות, צמח עם פרי שותה הרבה.',next:roots?'קטפתם? אפשר לזרוע שוב כשהעונה מתאימה.':'קטפתם? הצמח יכול לתת עוד, כל עוד העונה נמשכת.'});
+ return st}
+/* problems any plant can have; each plant adds its own */
+const H0=[['עלים','העלים נפולים','בדרך כלל האדמה יבשה, והצמח צמא.','להשקות טוב. לרוב העלים מתרוממים תוך כמה שעות.'],['עלים','העלים מצהיבים','ברוב המקרים יש יותר מדי מים.','להפסיק להשקות עד שהשכבה העליונה מתייבשת, ולבדוק שהחורים לא סתומים.'],['עלים','חרקים קטנים מתחת לעלים','כנראה כנימות עלה.','לשטוף בעדינות במים, ולחזור על זה כל כמה ימים.'],['נבטים','שום דבר לא נובט','קר מדי, עמוק מדי, או שעוד לא עבר מספיק זמן.','לבדוק במדריך כמה זמן זה לוקח. עבר פי שניים? לזרוע שוב.'],['נבטים','הנבט ארוך, דק ונופל','חסר לו אור.','להעביר לחלון הכי מואר ולסובב את העציץ.'],['אדמה','עובש לבן על האדמה','לח מדי ואין מספיק אוויר.','לגרד את העובש, לאוורר ולהשקות פחות.'],['אדמה','זבובונים קטנים סביב העציץ','הם אוהבים אדמה רטובה כל הזמן.','לתת לשכבה העליונה להתייבש ולרוקן את הצלחת.']];
+const mild=['עלים','אבקה לבנה על העלים','קימחון, פטרייה שאוהבת עלים צפופים.','להוריד עלים פגועים, לתת אוויר ולהשקות רק את האדמה.'];
+const fruity=['פרחים ופרי','הפרחים נופלים','חום כבד, קור בלילה או יובש.','להשקות באופן קבוע, ולתת צל בצהריים בימים חמים.'];
+const problemsOf=id=>{const p=G[id];if(id==='pepper')return HP;return[...p.pr,...H0.filter(h=>!(p.buy&&h[0]==='נבטים')),...(p.wp?[mild]:[]),...(rootish(p)?[]:[fruity])]};
+const S0=[
+{n:'זרעים באדמה',every:2,todo:['להפריד את הגרעינים מהליבה ולזרוק את הליבה והעוקץ, כי הם נרקבים','לשים 2–3 גרעינים בכל עציץ קטן עם חורים למטה','לכסות בחצי ס״מ עד ס״מ של אדמה קלה','לכסות בניילון עם כמה חורים, ולהוריד אותו ברגע שמשהו נובט'],where:'בתוך הבית, במקום הכי חמים, בערך 22–28 מעלות. אור עוד לא חשוב בשלב הזה. לא ישר על רדיאטור.',how:'עם מרסס או כפית, בעדינות. האדמה צריכה להיות לחה כמו ספוג סחוט, לא בוצית.',next:'רואים נבט ירוק. זה לוקח בדרך כלל שבוע עד שלושה.'},
+{n:'נבטים',every:2,todo:['להוריד את הניילון','להעביר לאור מיד, אחרת הנבטים נמתחים ונחלשים','להשאיר את הנבט הכי חזק בכל עציץ ולגזור את השאר','לסובב את העציץ קצת כל כמה ימים כדי שיגדל ישר'],where:'על אדן החלון הכי מואר בבית, עדיף כזה שפונה לדרום. להרחיק מרוח קרה בלילה.',how:'מעט מים ליד הגבעול, לא על העלים. לרוקן את המים שנשארים בצלחת.',next:'יש 4–6 עלים אמיתיים, אלה שבאים אחרי שני העלים הראשונים.'},
+{n:'שתיל גדל',every:3,todo:['להעביר לעציץ גדול, לפחות 10 ליטר לשתיל, עם חורי ניקוז','להתחיל לדשן פעם בשבועיים, לפי המינון שכתוב על האריזה','לפני שמוציאים החוצה: לתת כמה שעות בחוץ כל יום במשך שבוע','לתקוע מקל תמיכה ליד הגבעול'],where:'בבית ליד חלון מואר עד בערך מרץ–אפריל. כשהלילות מעל 13 מעלות בערך, למרפסת או לגינה עם 6 שעות שמש.',how:'השקיה טובה עד שיוצאים מים מלמטה, ואז מחכים שהשכבה העליונה תתייבש.',next:'מופיעים פרחים לבנים קטנים.'},
+{n:'פורחת',every:2,todo:['לנער בעדינות את הענפים כשיש פרחים, זה עוזר להאבקה','להמשיך לדשן פעם בשבועיים','לבדוק מתחת לעלים אם יש חרקים קטנים','לקשור את הענפים למקל אם הם נשענים'],where:'במקום שטוף שמש, 6 שעות לפחות, ומוגן מרוח חזקה. בחום כבד כדאי צל בצהריים.',how:'להשקות באופן קבוע. יובש וחום גדול גורמים לפרחים ליפול.',next:'במקום הפרחים מופיעות גמבות ירוקות קטנות.'},
+{n:'יש גמבות',every:2,todo:['לחכות לצבע: הגמבה מתחילה ירוקה ונהיית אדומה אחרי כמה שבועות','לקטוף עם מספריים ולא למשוך','לקטוף בזמן, זה מעודד עוד פירות','לתמוך בענפים כבדים'],where:'להישאר במקום השמשי. אם יש כתמים בהירים ורכים על הפרי, להוסיף קצת צל בצהריים.',how:'בימים חמים לבדוק כל יום, עציץ מתייבש מהר. השקיה לא סדירה עלולה לעשות כתם שחור בתחתית הפרי.',next:'קטפת? יופי. הצמח ממשיך לתת כל עוד חם.'}];
+const K={water:['השקיתי','#3b9fd6'],wet:['בדקתי, האדמה עוד לחה','#7aa9b8'],feed:['דישנתי','#a8682a'],move:['העברתי מקום או עציץ','#ff8a1f'],sprout:['משהו צמח','#4ca64c'],bug:['יש בעיה','#8c4aa0'],pick:['קטפתי','#e2332a'],note:['הערה','#f4b400'],stage:['שלב חדש','#4ca64c']};
+const HP=[['עלים','העלים נפולים','האדמה יבשה, והצמח צמא.','להשקות טוב עד שיוצאים מים מלמטה. לרוב העלים מתרוממים תוך כמה שעות.'],
+['עלים','העלים מצהיבים','ברוב המקרים יש יותר מדי מים, בעיקר אם האדמה בוצית.','להפסיק להשקות עד שהשכבה העליונה מתייבשת, ולבדוק שהחורים בעציץ לא סתומים.'],
+['עלים','חרקים קטנים מתחת לעלים','כנראה כנימות עלה. הן מוצצות את הצמח.','לשטוף בעדינות במים, ולחזור על זה כל כמה ימים עד שנעלמות.'],
+['נבטים','שום דבר לא נובט','לרוב קר מדי, או שעוד לא עבר מספיק זמן.','להעביר למקום חמים יותר ולחכות עד שלושה שבועות. אם עדיין כלום, לזרוע גרעינים חדשים.'],
+['נבטים','הנבט ארוך, דק ונופל','חסר לו אור והוא נמתח לחלון.','להעביר לחלון הכי מואר ולסובב את העציץ כל כמה ימים.'],
+['נבטים','הרבה נבטים צפופים','הם מתחרים על מים, אור ומקום.','להשאיר את החזק ביותר ולגזור את האחרים, או להפריד בעדינות לעציצים.'],
+['אדמה','עובש לבן על האדמה','לח מדי ואין מספיק אוויר. גם ליבה של גמבה שנשארה באדמה מזמינה עובש.','להוריד את הניילון, להוציא שאריות של גמבה, לגרד את העובש ולהשקות פחות.'],
+['אדמה','זבובונים קטנים מסביב לעציץ','הם אוהבים אדמה רטובה כל הזמן.','לתת לשכבה העליונה להתייבש בין השקיות ולרוקן את הצלחת.'],
+['פרחים ופרי','הפרחים נופלים','חום כבד, קור בלילה או יובש.','להשקות באופן קבוע, ובימים חמים מאוד לתת צל בצהריים.'],
+['פרחים ופרי','כתם שחור בתחתית הגמבה','ריקבון קצה הפרי, שקשור להשקיה לא סדירה.','להוריד את הפרי הפגוע ולהשקות באופן קבוע, בלי לייבש לגמרי בין לבין.'],
+['פרחים ופרי','הענף מתכופף','הגמבות כבדות לו.','לקשור ברפיון למקל, ולקטוף גמבות בשלות.'],
+['פרחים ופרי','הגמבה נשארת ירוקה','היא עוד לא בשלה. זה לוקח כמה שבועות, ובקור עוד יותר.','לחכות ולתת לה שמש. אפשר גם לאכול אותה ירוקה.']];
+G.pepper.cal=[['זורעים בבית',[1,3]],['יוצאים למרפסת',[3,5]],['קוטפים',[6,11]]];
+const PSOW=['מוציאים את הגרעינים מגמבה אדומה ובשלה. את הליבה הלבנה ואת העוקץ זורקים.','ממלאים עציץ קטן באדמה ומרטיבים אותה.','שמים 2–3 גרעינים ומכסים בחצי ס״מ עד ס״מ של אדמה.','מכסים בניילון עם חורים ושמים במקום חמים.','בודקים כל יומיים שהאדמה לחה, ומחכים שבוע עד שלושה.'];
+G.pepper.need=['גמבה אדומה ובשלה'];
+/* cur is the plant on screen; S, log, stage and ticks always belong to it. PL holds every plant's saved state */
+let cur='pepper',S=S0,PL={},logs=[];
+try{const c=localStorage.getItem('garden-cur');if(G[c])cur=c}catch{}
+let part='הכול',db=null,log=[],stage=0,ticks={},ready={log:0,stage:0,ticks:0},edit=null,undoFn=null,tt;
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const diff=(a,b)=>Math.round((sod(a)-sod(b))/DAY);
+const drop=(c)=>`<svg viewBox="0 0 30 38" aria-hidden="true"><path d="M15 2C22 13 28 19 28 25a13 12 0 0 1-26 0C2 19 8 13 15 2Z" fill="${c}"/><path d="M8 25q1 6 6 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+const pep=c=>`<svg viewBox="0 0 60 76" style="color:${c}" aria-hidden="true"><use href="#pep"/></svg>`;
+const leaf=(x,y,r,s=1,c='#3f9a45')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C14-26 48-28 66-6 46 12 16 14 0 0Z" fill="${c}"/><path d="M0 0C20-4 44-8 66-6 46 12 16 14 0 0Z" fill="#256b30" opacity=".45"/></g>`;
+const fruit=(x,y,s,c)=>`<svg x="${x}" y="${y}" width="${60*s}" height="${76*s}" viewBox="0 0 60 76" style="color:${c}"><use href="#pep"/></svg>`;
+const flower=(x,y)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse rx="7" ry="12" cy="-11" fill="#fff" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#ffc928"/></g>`;
+const stem=h=>`<path d="M300 275Q294 ${275-h/2} 301 ${275-h}" stroke="#2f7d36" stroke-width="${6+h/40}" fill="none" stroke-linecap="round"/>`;
+/* the drawn plant: real days are stretched onto one scale (0 seed, 14 sprout, 45 young, 90 flowers, 125 fruit, 185 ripe) and each kind has its own shape */
+const CAN=[0,14,45,90,125,185],CANR=[0,14,45,125,185],HT=[[8,0],[14,26],[30,64],[60,130],[100,188],[185,206]];
+const cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+function canon(id,day){const d=G[id].d,c=d.length===6?CAN:CANR;for(let i=1;i<d.length;i++)if(day<=d[i])return c[i-1]+(c[i]-c[i-1])*(day-d[i-1])/(d[i]-d[i-1]);return 185}
+function high(a){if(a<=8)return 0;for(let i=1;i<HT.length;i++)if(a<=HT[i][0]){const[p,q]=[HT[i-1],HT[i]];return p[1]+(q[1]-p[1])*(a-p[0])/(q[0]-p[0])}return 206}
+const bloom=(x,y,c,s)=>`<g transform="translate(${x} ${y}) scale(${s.toFixed(2)})">${[0,72,144,216,288].map(a=>`<ellipse rx="7" ry="12" cy="-11" fill="${c}" stroke="#0002" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="${c==='#ffd93b'?'#e08a1a':'#ffc928'}"/></g>`;
+/* one fruit hanging from x,y; r goes from 0 (unripe) to 1 (ripe) */
+const hang=(id,x,y,k,r)=>`<g transform="translate(${(x-30*k).toFixed(1)} ${y}) scale(${k.toFixed(2)})">${IC[id].b(mix(IC[id].g,IC[id].c,r))}${IC[id].t}</g>`;
+const round=(x,y,r,s,c='#4cab50')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s.toFixed(2)})"><path d="M0 0C6-30 34-40 52-28 70-34 84-14 74 0 84 14 70 34 52 28 34 40 6 30 0 0Z" fill="${c}"/><path d="M4 0h60M26 0l18-16M26 0l18 16" stroke="#256b30" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/></g>`;
+const FR=[[244,165,88,117,.95],[368,156,91,121,1],[306,196,96,127,.8],[348,96,102,133,.65]];
+const FRM=[[244,168,88,114,1],[262,178,89,115,.9],[368,156,91,117,1],[352,168,91,118,.9],[306,196,94,120,1],[322,204,95,121,.9],[348,98,98,124,.9],[270,120,98,125,.9],[256,132,99,126,.8]];
+const FRB=[[236,196,88,117,1.15],[372,178,94,123,1]];
+const LV=[[14,42,-14,.95],[28,76,-22,1.2],[44,110,-32,1.22],[62,146,-42,1.12]];
+const seeds=a=>[[262,0],[302,-3],[340,1]].map(p=>`<ellipse cx="${p[0]}" cy="${258+p[1]+a*1.5}" rx="${9+a*.3}" ry="${7+a*.2}" fill="#f6dfa0" stroke="#c9a558" stroke-width="2"/>`).join('');
+const mud='<path d="M222 272q78 14 156 0v12H222Z" fill="#6b3f22"/>';
+const hook=(a,h)=>`<path d="M301 ${275-h}q14 -6 15 ${4+h/4}" stroke="#4cab50" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+const fruits=(id,a,set)=>set.map(([x,y,b,f,z])=>{const q=G[id].sm||1;if(a>=b&&a<f&&!G[id].nb)return bloom(x,y,G[id].fc||(G[id].f==='vine'?'#ffd93b':'#ffffff'),(.35+.65*cl((a-b)/5))*(q<1?.7:1));if(a<f)return'';return hang(id,x,y-4,z*q*(.22+.78*cl((a-f)/32)),cl((a-f-32)/16))}).join('');
+function sprout(a){return a<8?seeds(a)+mud:stem(high(a))+(a<14?hook(a,high(a)):'')}
+const FORM={
+bush(id,a){if(G[id].yng)a=34+a*151/185;if(a<14)return sprout(a);const h=high(a);let o=stem(h);
+ for(const[b,H,g,z]of LV){const k=cl((a-b+6)/32);if(a<b||h<H*.45)continue;const y=275-Math.min(h,H);o+=leaf(299,y,g,z*k)+leaf(299,y-7,180-g,z*k,'#4cab50')}
+ const z=.28+.6*cl((a-14)/75);o+=leaf(301,275-h,-62,z)+leaf(301,275-h,-118,z,'#4cab50');
+ return o+fruits(id,a,G[id].many?FRM:FR)},
+vine(id,a){if(G[id].buy)a=24+a*161/185;if(a<14)return sprout(a);const h=high(a);let o=a>40?`<path d="M300 276V${Math.max(58,262-h)}" stroke="#b98a4e" stroke-width="6" stroke-linecap="round"/>`:'';
+ o+=`<path d="M300 275C${290} ${275-h*.3} ${316} ${275-h*.55} 301 ${275-h}" stroke="#2f7d36" stroke-width="${6+h/45}" fill="none" stroke-linecap="round"/>`;
+ [[14,40,-8],[28,74,200],[40,104,-26],[54,136,206],[72,168,-38]].forEach(([b,H,g],i)=>{const k=cl((a-b+6)/32);if(a<b||h<H*.45)return;o+=round(300,275-Math.min(h,H),g,.98*k,i%2?'#4cab50':'#3f9a45')});
+ const z=.22+.4*cl((a-14)/75);o+=round(301,275-h,-55,z)+round(301,275-h,-125,z,'#3f9a45');
+ if(a>60)o+='<path d="M318 168c26-6 30-22 20-28s-18 8-6 10" stroke="#5dbb46" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ return o+fruits(id,a,G[id].big?FRB:FR)},
+root(id,a){if(a<14)return id==='potato'&&a<8?hang(id,300,232+a*3,.5,1)+mud:sprout(a);const p=G[id],up=id==='potato'?0:56*cl((a-95)/75),z=.4+.75*cl((a-14)/90),y=272-up;let o='';
+ if(id==='potato'){o=FORM.bush('pepper',Math.min(86,a));if(a>125){const k=cl((a-125)/45);o+=hang(id,236,262-46*k*.9,.55,1)+hang(id,368,262-42*k,.5,1)+hang(id,334,266-38*k,.45,1)}return o}
+ if(up>0)o+=`<g transform="translate(${300-30*1.45} ${y-20*1.45}) scale(1.45)">${IC[id].b(IC[id].c)}</g>`;
+ const A=[-90,-68,-112,-48,-132,-32,-148];
+ A.forEach((g,i)=>{const k=z*cl((a-10-i*7)/26)*(1-i*.05);if(k<=0)return;
+  if(p.lf==='feather')o+=`<g transform="translate(300 ${y}) rotate(${g}) scale(${k.toFixed(2)})"><path d="M0 0Q50-4 104 0M34 0l16-16M34 0l16 16M56-1l16-17M56-1l16 17M78 0l14-13M78 0l14 13" stroke="${i%2?'#5dbb46':'#3c9a42'}" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
+  else if(p.lf==='spear')o+=`<g transform="translate(300 ${y}) rotate(${-90+(g+90)*.6}) scale(${(k*1.25).toFixed(2)})"><path d="M0-6Q70-9 122 0 70 9 0 6Z" fill="${i%2?'#6cc24a':'#3f9a45'}"/></g>`;
+  else o+=leaf(300,y,g,k*1.2,i%2?'#4cab50':'#3f9a45')});
+ return o},
+leafy(id,a){if(a<14)return sprout(a);const br=id==='broccoli',z=.35+.95*cl((a-14)/70);let o='';
+ [-8,188,-34,214,-60,240].forEach((g,i)=>{const k=z*cl((a-12-i*6)/26);if(k>0)o+=round(300,268-(br?34*cl((a-30)/60):0),g,k,i%2?'#4cab50':'#3f9a45')});
+ if(br){o=stem(20+46*cl((a-14)/70))+o;const k=1.75*cl((a-82)/85);if(k>.05)o+=`<g transform="translate(${300-30*k} ${262-70*k}) scale(${k.toFixed(2)})">${IC[id].b(IC[id].c)}</g>`}
+ else{const k=.3+1.75*cl((a-34)/120);if(a>34)o+=`<g transform="translate(${300-30*k} ${278-74*k}) scale(${k.toFixed(2)})">${IC[id].b(IC[id].c)}</g>`}
+ return o},
+corn(id,a){if(a<14)return sprout(a);const h=high(a);let o=`<path d="M300 275V${275-h}" stroke="#4c9a3e" stroke-width="${8+h/20}" stroke-linecap="round"/>`;
+ [[12,26],[22,56],[34,86],[48,116],[62,146],[76,172]].forEach(([b,H],i)=>{const k=cl((a-b+4)/30);if(a<b||h<H*.6)return;const s=i%2?-1:1;o+=`<g transform="translate(300 ${275-Math.min(h,H)}) scale(${(s*k).toFixed(2)} ${k.toFixed(2)})"><path d="M0 4C26-40 70-46 108 6 70-22 36-16 0 14Z" fill="${i%2?'#4cab50':'#3f9a45'}"/></g>`});
+ if(a>88)o+=`<path d="M300 ${275-h}v-32M300 ${275-h}l-18-26M300 ${275-h}l18-26" stroke="#e5c15a" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ if(a>98)[[322,118],[278,90]].forEach(([x,y],i)=>{const k=.95*(.3+.7*cl((a-98-i*6)/50));o+=`<g transform="rotate(${i?-16:16} ${x} ${275-y})">${hang(id,x,275-y-60*k,k,cl((a-140)/25))}<path d="M${x} ${275-y-58*k}q-6-12 2-18M${x} ${275-y-58*k}q6-10 10-12" stroke="#a5642a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`});
+ return o},
+pine(id,a){const z=.42+.95*cl(a/90),n=5+Math.floor(8*cl(a/80)),up=62*cl((a-92)/40);let o='';
+ for(let i=0;i<n;i++){const g=-90+(i%2?1:-1)*Math.ceil(i/2)*(72/Math.ceil(n/2));o+=`<g transform="translate(300 272) rotate(${g}) scale(${z.toFixed(2)})"><path d="M0-9Q60-12 112 0 60 12 0 9Z" fill="${i%2?'#4f9d57':'#3c8450'}"/><path d="M4 0h96" stroke="#9fd3a0" stroke-width="2" opacity=".6"/></g>`}
+ if(up>4){const k=.45+1.15*cl((a-104)/60);o+=`<path d="M300 272v${-up}" stroke="#3c8450" stroke-width="12"/>`+hang(id,300,272-up-70*k+8,k,cl((a-140)/35))}
+ return o},
+low(id,a){a=26+a*159/185;const z=.45+.5*cl((a-14)/70);let o='';
+ [-20,200,-48,228,-78,258,-100].forEach((g,i)=>{const k=z*cl((a-8-i*7)/26);if(k<=0)return;const r=g*Math.PI/180,L=76*k,x=300+Math.cos(r)*L,y=270+Math.sin(r)*L,c=i%2?'#4cab50':'#3f9a45';o+=`<path d="M300 272L${x.toFixed(0)} ${y.toFixed(0)}" stroke="#4c9a3e" stroke-width="6"/>`+[-52,0,52].map(t=>round(x,y,g+t,k*.52,c)).join('')});
+ return o+fruits(id,a,[[252,206,84,112,.8],[352,196,87,116,.85],[300,190,90,120,.75],[226,214,94,124,.7],[378,212,97,128,.7]])},
+banana(id,a){a=16+a*169/185;const t=cl((a-14)/80),h=34+120*t;let o=`<path d="M${300-9-7*t} 276L${300-6-3*t} ${275-h}h${12+6*t}L${309+7*t} 276Z" fill="#8fbf5a"/><path d="M300 276V${275-h}" stroke="#6d9a3e" stroke-width="3" opacity=".7"/>`;
+ [-26,206,-58,238,-84,-8,188].forEach((g,i)=>{const k=(.35+.75*t)*cl((a-10-i*7)/24);if(k>0)o+=`<g transform="translate(300 ${278-h}) rotate(${g}) scale(${k.toFixed(2)})"><path d="M0 0C20-34 80-40 124 6 84 24 24 24 0 0Z" fill="${i%2?'#4cab50':'#3f9a45'}"/><path d="M2 0Q60-12 118 5" stroke="#b9e08a" stroke-width="4" fill="none"/></g>`});
+ if(a>88){const k=cl((a-88)/22);o+=`<path d="M300 ${280-h}q44 -20 52 ${22*k+6}v${40*k}" stroke="#7aa84a" stroke-width="7" fill="none" stroke-linecap="round"/>`;const y=292-h+40*k;
+  if(a>112){const z=.3+.5*cl((a-112)/45),c=cl((a-150)/30);[[-15,0],[13,-3],[-8,15],[9,15]].forEach(p=>{o+=`<g transform="translate(${352+p[0]-30*z} ${y+p[1]-18}) scale(${z.toFixed(2)})">${IC.banana.b(mix(IC.banana.g,IC.banana.c,c))}</g>`})}
+  o+=`<path d="M352 ${y+38*cl((a-112)/30)}c12 8 12 24 0 34-12-10-12-26 0-34Z" fill="#8b2f6e"/>`}
+ return o},
+cactus(id,a){const t=cl((a+14)/95),h=40+150*t;let o=`<path d="M300 276V70" stroke="#b98a4e" stroke-width="9" stroke-linecap="round"/><path d="M306 276C290 ${275-h*.4} 318 ${275-h*.7} 302 ${275-h}" stroke="#3f9a45" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M306 276C290 ${275-h*.4} 318 ${275-h*.7} 302 ${275-h}" stroke="#7cc04a" stroke-width="4" fill="none" stroke-dasharray="3 11" stroke-linecap="round"/>`;
+ [[-1,78,62],[1,84,54],[-1,48,96],[1,46,100]].forEach(([s,w,l],i)=>{const k=cl((a-38-i*9)/34);if(k>0)o+=`<path d="M302 ${277-h}q${s*w*.8*k} ${-34*k} ${s*w*k} ${l*k}" stroke="${i%2?'#4cab50':'#3f9a45'}" stroke-width="17" fill="none" stroke-linecap="round"/>`});
+ return o+fruits(id,a,[[224,277-h+58,88,112,.8],[386,277-h+50,91,116,.85],[256,277-h+88,94,120,.7],[348,277-h+92,96,123,.72]])},
+tree(id,a){const pit=G[id].pit;if(pit){if(a<14)return`<ellipse cx="300" cy="${256}" rx="22" ry="25" fill="#9a5f2c"/><ellipse cx="293" cy="248" rx="6" ry="9" fill="#c98d55"/>`+(a>7?`<path d="M300 234v${-(a-7)*3}" stroke="#4cab50" stroke-width="7" stroke-linecap="round"/>`:'')+mud}else a=24+a*161/185;
+ if(a<46)return FORM.bush('pepper',Math.max(15,a));const t=cl((a-46)/60),h=60+66*t,R=34+36*t,y=275-h-R*.7;let o=`<path d="M300 276V${275-h}" stroke="#8a5a33" stroke-width="${10+9*t}" stroke-linecap="round"/>`;
+ [[-.8,.25,.8],[.8,.25,.8],[0,-.5,.95],[-.45,-.15,.85],[.45,-.15,.85],[0,.2,.95]].forEach((c,i)=>{o+=`<circle cx="${300+c[0]*R}" cy="${y+c[1]*R}" r="${R*c[2]}" fill="${i%2?'#3f9a45':'#4cab50'}"/>`});
+ const pts=[[-.95,.1],[.9,0],[.05,.35],[-.35,-.75],[.5,-.7]];
+ return o+fruits(id,a,pts.map((c,i)=>[300+c[0]*R,y+c[1]*R,88+i*3,114+i*4,.62]))}
+};
+const drawPlant=(id,day)=>'<ellipse cx="300" cy="269" rx="80" ry="11" fill="#6b3f22"/>'+FORM[G[id].f](id,canon(id,day));
+const SAY=[[0,'הגרעינים באדמה. מבחוץ עוד לא רואים כלום, וזה בסדר.'],[4,'הגרעין שותה מים ומתנפח.'],[8,'אולי כבר מציץ נבט קטן.'],[14,'אמורים לראות נבט עם שני עלים ראשונים.'],[28,'מגיעים העלים האמיתיים.'],[45,'שתיל קטן שמתחזק, עם כמה זוגות עלים.'],[70,'הצמח גבוה ומלא עלים.'],[90,'מתחילים פרחים לבנים.'],[117,'הפרחים הופכים לגמבות ירוקות קטנות.'],[149,'הגמבות גדולות ומתחילות לשנות צבע.'],[165,'הגמבות אדומות ומוכנות לקטיף.']];
+/* day one; choosing the first stage again starts a new count */
+const FIRST=+new Date(2026,11,19,12);
+let stageAt=0,peek=null;
+/* guest: someone who opened the link and cannot save into the owner's garden; they get a garden of their own, kept in their browser */
+let guest=false;
+const of=id=>id==='pepper'&&!guest?{on:true,start:FIRST,...PL.pepper}:PL[id]||{},mine=id=>!!of(id).on;
+const started=()=>!stage&&stageAt?stageAt:of(cur).start||Date.now(),END=()=>G[cur].d[G[cur].d.length-1];
+function say(v){if(cur==='pepper')return SAY.filter(p=>p[0]<=v).pop()[1];const p=G[cur],d=p.d,n=S.length;let i=0;while(i<n-1&&v>=d[i+1])i++;
+ if(i===n-1)return rootish(p)?'בערך עכשיו אפשר לקטוף.':canon(cur,v)>165?'הפרי בשל, אפשר לקטוף.':'הפרי קטן וגדל.';
+ return[p.buy?'השתיל מתרגל למקום החדש.':p.f==='pine'?'הכתר מתחיל להשתרש.':'מתחת לאדמה כבר קורים דברים, גם אם לא רואים.',p.buy?'אמורים להופיע עלים חדשים.':p.f==='pine'?'עלים חדשים יוצאים מהמרכז.':'אמורים לראות נבטים קטנים.','הצמח מתחזק ומוציא עוד עלים.',p.nb?'אמורים להופיע פירות קטנטנים.':'אמורים להופיע פרחים.'][i]}
+function age(){let t=stage?stageAt||(log.find(e=>e.k==='stage'&&e.note===S[stage].n)||{}).at:started();return G[cur].d[stage]+(t?Math.max(0,diff(Date.now(),t)):0)}
+function grow(){const a=Math.min(END(),mine(cur)?age():0),v=peek??a;$('plant').innerHTML=drawPlant(cur,v);$('peek').max=END();
+ const d=diff(Date.now(),started())+1;
+ $('ad').textContent=peek!==null?`ככה בערך ביום ${v+1}:`:mine(cur)&&d>0?`היום יום ${d}.`:'';
+ let x=say(v);if(peek===null&&!mine(cur))x='עוד לא התחלתם. אפשר להזיז את הפס ולראות איך הוא גדל.';
+ if(peek===null&&mine(cur)){if(stage<S.length-1&&a>=G[cur].d[stage+1])x+=' אצלך זה כבר קרה? עדכני את השלב במדריך. עוד לא? גם זה קורה, כל צמח בקצב שלו.'}
+ $('at').textContent=x;$('today').hidden=peek===null;if(peek===null)$('peek').value=a;}
+$('peek').oninput=e=>{peek=+e.target.value;grow()};$('today').onclick=()=>{peek=null;grow()};
+$('bunt').innerHTML=['tomato','cucumber','carrot','pepper','eggplant','strawberry','corn','lemon','blueberry'].map(k=>vsvg(k,false)).join('');$('fv').innerHTML=['tomato','cucumber','carrot'].map(k=>vsvg(k)).join('');
+
+function due(L=log,ev=S[stage].every){const w=L.find(e=>e.k==='water');if(!w)return null;let d=add(sod(w.at),ev);const c=L.find(e=>e.k==='wet');if(c&&c.at>w.at){const x=add(sod(c.at),1);if(x>d||diff(d,Date.now())<=0)d=x>d?x:d}return d}
+function now(){
+ const d=due(),n=d?diff(d,Date.now()):null,w=log.find(e=>e.k==='water');
+ if(ready.log){
+ $('head').textContent=n===null?'בואי נתחיל':n<0?'הגיע הזמן לבדוק את האדמה':n===0?'היום בודקים ומשקים':n===1?'מחר בודקים שוב':`בודקים שוב בעוד ${n} ימים`;
+ let s=n===null?'עוד אין השקיה ביומן. געי באדמה, ואם היא יבשה השקי ולחצי כאן.':'';
+ if(w){const a=diff(Date.now(),w.at);s='השקיה אחרונה: '+(a<=0?'היום':a===1?'אתמול':`לפני ${a} ימים`)+'.'}
+ if(stage>1&&!G[cur].nofeed){const f=log.find(e=>e.k==='feed'),g=f?14-diff(Date.now(),f.at):0;s+=g<=0?' הגיע הזמן גם לדשן.':` דישון בעוד ${g===1?'יום':g+' ימים'}.`}
+ $('sub').textContent=s}
+ grow();$('nb').hidden=mine(cur);$('wb').hidden=$('days').hidden=$('out').hidden=!mine(cur);if(!mine(cur)){$('head').textContent='מתחילים?';$('sub').textContent=G[cur].yr||'לוחצים כשזרעתם או שתלתם, והספירה מתחילה.'}
+ garden();$('lg').innerHTML=trio(new Set(logs.filter(e=>e.k==='water').map(e=>+sod(e.at))).size);
+ const m=n===null||n>0?'M284 352q16 16 32 0':n===0?'M286 356h28':'M284 362q16-16 32 0';
+ $('face').innerHTML=`<g fill="#3b1410"><circle cx="272" cy="338" r="6"/><circle cx="328" cy="338" r="6"/></g><g fill="#e2332a" opacity=".5"><circle cx="256" cy="352" r="8"/><circle cx="344" cy="352" r="8"/></g><path d="${m}" stroke="#3b1410" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ const set=new Set(log.filter(e=>e.k==='water').map(e=>+sod(e.at)));
+ $('days').innerHTML=[-3,-2,-1,0,1,2,3].map(i=>{const x=add(sod(Date.now()),i),was=set.has(+x),will=d&&i>=0&&(+x===+d||(i===0&&n<0));return `<div class="${i?'':'t'}">${i?x.toLocaleDateString('he-IL',{weekday:'narrow'}):'היום'}<b>${x.getDate()}</b>${was?drop('#3b9fd6'):will?drop('#e2332a'):'<svg></svg>'}<span>${was?'מים':will?'בדקי':'&nbsp;'}</span></div>`}).join('')}
+function guide(){const s=S[stage];grow();
+ [...$('steps').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
+ $('todo').innerHTML=s.todo.map((t,i)=>`<label><input type="checkbox" data-k="s${stage}_${i}" ${ticks[`s${stage}_${i}`]?'checked':''} ${ready.ticks?'':'disabled'}><span>${t}</span></label>`).join('');
+ $('where').textContent=s.where;$('how').textContent=s.how;$('next').textContent=s.next;homeBox()}
+function homeBox(){const s=S[stage],left=s.todo.filter((t,i)=>!ticks[`s${stage}_${i}`]);
+ $('hs').textContent='השלב: '+s.n;$('ht').innerHTML=left.length?`<ul>${left.slice(0,2).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p>סיימת את כל המשימות של השלב.</p>';
+ const e=log[0],w=log.filter(x=>x.k==='water').length;
+ $('hl').innerHTML=e?`<p><b>${(K[e.k]||K.note)[0]}</b><br><span class="sm">${fmt(e.at)}</span></p>${e.note?`<p style="overflow-wrap:anywhere">${esc(e.note.slice(0,120))}</p>`:''}`:'<p>עוד אין רישומים. השקיה, נבט חדש, הערה: הכול נכנס ליומן.</p>';
+ $('count').textContent=log.length?`${log.length===1?'רישום אחד':log.length+' רישומים'}, ${w===1?'השקיה אחת':w+' השקיות'}.`:'כל מה שעשית, לפי הסדר.'}
+function help(){const H=problemsOf(cur);if(part!=='הכול'&&!H.some(h=>h[0]===part))part='הכול';$('chips').innerHTML=['הכול',...new Set(H.map(h=>h[0]))].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===part}">${c}</button>`).join('');
+ $('pr').innerHTML=H.map((h,i)=>part==='הכול'||h[0]===part?`<div class="pan"><h3>${h[1]}</h3><p><b>למה?</b> ${h[2]}</p><p><b>מה עושים?</b> ${h[3]}</p><button class="line" data-p="${i}">לרשום ביומן</button></div>`:'').join('')}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){part=b.dataset.c;help();document.querySelector(`[data-c="${part}"]`).focus()}};
+$('pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;reset();$('k-bug').checked=true;$('note').value=problemsOf(cur)[+b.dataset.p][1];location.hash='journal'};
+$('mon').innerHTML=['ינו','פבר','מרץ','אפר','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'].map((n,i)=>`<span class="${i===new Date().getMonth()?'t':''}"><span class="wd">${n}</span><span class="nw">${i+1}</span></span>`).join('');
+/* everything that changes when another plant is chosen */
+function dress(){const p=G[cur];$('hh').textContent=p.h+' שלי';document.querySelectorAll('.nm').forEach(e=>e.textContent=e.dataset.t+' '+p.h);
+ $('sow').innerHTML=(cur==='pepper'?PSOW:S[0].todo).map(t=>`<li>${t}</li>`).join('');$('need').innerHTML=[...p.need,...(p.buy?['עציץ מתאים עם חורים']:['עציץ עם חורים וצלחת','תערובת שתילה','מרסס או משפך דק'])].map(t=>`<li>${t}</li>`).join('');
+ $('yr').innerHTML=p.cal.map(([t,...g])=>`<p class="yl">${t}</p><div class="yb">${g.map(m=>`<i style="grid-column:${m[0]}/${m[1]+1};grid-row:1;background:#14245c"></i>`).join('')}</div>`).join('');
+ $('yn').textContent=(p.yr?p.yr+' ':'')+'הזמנים בערך, ותלויים בחום ובמקום.';
+ $('steps').innerHTML=S.map((x,i)=>`<button type="button" data-i="${i}">${x.n}</button>`).join('');help()}
+function sync(){S=stagesOf(cur);const p=of(cur);stage=S[p.i]?p.i:0;stageAt=p.at||0;ticks=p.ticks||{};const own=e=>(e.v||'pepper')===cur;log=logs.filter(own);}
+function refresh(){sync();guide();now();list()}
+function choose(id,go=true){cur=id;try{localStorage.setItem('garden-cur',id)}catch{}peek=null;part='הכול';reset();sync();dress();refresh();if(go)location.hash='home'}
+const savePl=(o,id=cur)=>{const n={...of(id),...o};PL={...PL,[id]:n};return db.doc('plants/'+id).set(n)};
+/* opening page */
+let kind='הכול';
+/* a season fits when the plant is sown or planted in one of its months (Israel) */
+const SEA={'חורף':[12,1,2],'אביב':[3,4,5],'קיץ':[6,7,8],'סתיו':[9,10,11]},nowSea=()=>Object.keys(SEA).find(k=>SEA[k].includes(new Date().getMonth()+1));
+const fits=(p,k)=>SEA[k].some(m=>p.cal[0].slice(1).some(g=>m>=g[0]&&m<=g[1])),inSeason=p=>fits(p,nowSea());
+const KIND={'הכול':()=>true,'ירקות':p=>p.k==='veg','פירות':p=>p.k==='fruit','מתאים לעונה':inSeason,...Object.fromEntries(['קיץ','סתיו','חורף','אביב'].map(k=>['מתאים ל'+k,p=>fits(p,k)]))};
+function garden(){const M=Object.keys(G).filter(mine);$('mw').hidden=!M.length||!ready.log;
+ $('mine').innerHTML=M.map(id=>{const p=of(id),ss=stagesOf(id),st=ss[p.i]||ss[0],d=due(logs.filter(e=>(e.v||'pepper')===id),st.every),n=d?diff(d,Date.now()):null;return `<button type="button" data-g="${id}">${vsvg(id)}<b>${G[id].n}</b><span class="sm">${st.n}</span><span class="due">${n===null?'עוד לא השקיתם':n<=0?'היום בודקים ומשקים':n===1?'בודקים מחר':`בודקים בעוד ${n} ימים`}</span></button>`}).join('');
+ const q=$('find').value.trim();$('kinds').innerHTML=Object.keys(KIND).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
+ const R=Object.keys(G).filter(id=>KIND[kind](G[id])&&(!q||G[id].n.includes(q)||G[id].h.includes(q)));
+ $('kn').hidden=!kind.startsWith('מתאים');$('kn').textContent=kind==='מתאים לעונה'?`עכשיו ${nowSea()}. אלה מתאימים לזריעה או לשתילה בעונה הזאת.`:`אלה מתאימים לזריעה או לשתילה ב${kind.slice(7)}.`;
+ $('grid').innerHTML=R.map(id=>`<button type="button" data-g="${id}">${vsvg(id)}<b>${G[id].n}</b>${mine(id)?'<span class="tag">בגינה שלי</span>':inSeason(G[id])?'<span class="sm">מתאים לעונה</span>':''}</button>`).join('')||'<p>לא מצאתי כזה. אפשר לנסות שם אחר.</p>'}
+$('grid').onclick=$('mine').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.g)};
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;garden();document.querySelector(`[data-k="${kind}"]`).focus()}};
+$('find').oninput=garden;
+$('begin').onclick=async()=>{const id=cur,old=PL[id];try{peek=null;await savePl({on:true,start:Date.now(),i:0,at:0,ticks:{}});refresh();toast(G[id].n+' נכנס לגינה',async()=>{await savePl({on:false},id);refresh()})}catch{if(old)PL={...PL,[id]:old};else{const{[id]:_,...x}=PL;PL=x}refresh();fail()}};
+$('out').onclick=async()=>{const id=cur;try{await savePl({on:false});refresh();toast('יצא מהגינה. היומן נשמר.',async()=>{await savePl({on:true},id);refresh()})}catch{PL={...PL,[id]:{...PL[id],on:true}};refresh();fail()}};
+const V=['garden','home','journal','guide','help'];
+/* every visit opens on the opening page: the address counts only once the visitor has touched the page */
+let used=false,away=0;
+for(const x of['pointerdown','keydown','click'])addEventListener(x,()=>{used=true},true);
+function goHome(){used=false;if(location.hash&&location.hash!=='#garden')location.replace('#garden');route()}
+addEventListener('pageshow',e=>{if(e.persisted)goHome()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>18e5&&!$('note').value.trim())goHome()});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))setTimeout(route)});
+function route(){const h=location.hash.slice(1),v=used&&V.includes(h)?h:'garden';$('nav').querySelector('nav').hidden=v==='garden';
+ document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==v);
+ document.querySelectorAll('#nav nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);
+const asked=location.hash==='#install';
+/* the installed computer app: its icon */
+const icoSvg=`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect x="10" y="10" width="236" height="236" rx="52" fill="#ffdf6b" stroke="#14245c" stroke-width="8"/><g transform="translate(22 42) scale(1.83)">${trio(0)}</g></svg>`;
+const icoUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icoSvg);
+const appIcon=()=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(m,0,0,256,256);ok(c.toDataURL('image/png'))};m.onerror=no;m.src=icoUrl});
+(async()=>{let d=null;try{d=window.claude?await claude.use('desktop'):null}catch{}if(!d)return;
+ if(d.app?.dock){document.documentElement.classList.add('app');appIcon().then(u=>d.app.dock.setIcon(u)).catch(()=>{})}
+ /* outside the installed app: one window that installs it, when this computer does not have it yet or the install link was used */
+ if(d.app?.dock||!d.install)return;
+ const text=t=>{$('ip').textContent=t;$('ip').hidden=!t},show=st=>{
+  if(st==='opened'){$('inst').close();return}if(st==='cancelled')return;
+  if(st==='failed'){text('ההתקנה לא הצליחה. אפשר ללחוץ שוב.');return}
+  if(st==='unavailable'){if(asked){text('אפשר להתקין רק מתוך אפליקציית Claude במחשב.');$('ib').hidden=true}return}
+  const has=st==='installed';text(has?'מותקנת במחשב הזה.':'');$('ib').textContent=has?'לפתוח את האפליקציה':'להתקין';$('ib').hidden=has&&!d.install.open;
+  $('ib').onclick=()=>d.install[has?'open':'request']().then(show,()=>show('failed'))};
+ $('ico').src=icoUrl;$('ix').onclick=()=>{try{sessionStorage.setItem('no-inst','1')}catch{}$('inst').close()};
+ let no=false;try{no=!!sessionStorage.getItem('no-inst')}catch{}
+ try{const st=await d.install.state();show(st);if(asked||(st==='available'&&!no))$('inst').showModal()}catch{}})();
+const fmt=t=>new Date(t).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
+function list(){homeBox();$('list').innerHTML=log.length?log.map(e=>{const k=K[e.k]||K.note;return `<li>${e.k==='water'||e.k==='wet'?drop(k[1]):vsvg(cur,false)}<div><b>${k[0]}</b> <span class="sm">${fmt(e.at)}</span>${e.note?`<p>${esc(e.note)}</p>`:''}<div class="ac">${e.k==='stage'||e.k==='wet'?'':`<button data-e="${esc(e.id)}">עריכה</button>`}<button data-d="${esc(e.id)}">מחיקה</button></div></div></li>`}).join(''):`<li>${vsvg(cur)}<div><b>היומן ריק בינתיים</b><p>הרישום הראשון יופיע כאן.</p></div></li>`}
+function toast(m,u){clearTimeout(tt);undoFn=u||null;$('tm').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,7000)}
+const fail=()=>toast('לא נשמר. בדקי את החיבור ונסי שוב.');
+const body=e=>({k:e.k,at:e.at,note:e.note||'',v:e.v||'pepper'});
+const put=e=>db.doc('log/'+e.id).set(body(e)),del=id=>db.doc('log/'+id).delete();
+const nid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function rec(k,note='',at=Date.now()){const e={id:nid(),k,at,note,v:cur};try{if(!mine(cur))await savePl({on:true,start:at});await put(e);toast('נרשם: '+K[k][0],()=>del(e.id));return true}catch{fail()}}
+async function quick(b,k){b.disabled=true;await rec(k);b.disabled=false}
+$('water').onclick=e=>quick(e.currentTarget,'water');$('wet').onclick=e=>quick(e.currentTarget,'wet');
+$('undo').onclick=async()=>{const f=undoFn;$('toast').hidden=true;if(f)try{await f()}catch{fail()}};
+
+$('steps').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.dataset.i,old=stage,oa=stageAt;if(i===old)return;
+ stage=i;stageAt=Date.now();peek=null;guide();now();if(!ready.stage)return;
+ const id=cur,e={id:nid(),k:'stage',at:Date.now(),note:S[i].n,v:cur};
+ try{await savePl({i,at:stageAt,on:true,start:of(cur).start||Date.now()});await put(e);toast('השלב עודכן: '+S[i].n,async()=>{await savePl({i:old,at:oa},id);await del(e.id);refresh()})}catch{stage=old;stageAt=oa;guide();now();fail()}};
+$('todo').onchange=async ev=>{const c=ev.target;ticks={...ticks,[c.dataset.k]:c.checked};homeBox();try{await savePl({ticks})}catch{c.checked=!c.checked;ticks={...ticks,[c.dataset.k]:c.checked};fail()}};
+function reset(){edit=null;$('form').reset();$('ft').textContent='רישום חדש';$('save').textContent='שמירה ביומן';$('cancel').hidden=true}
+$('cancel').onclick=reset;
+$('form').onsubmit=async ev=>{ev.preventDefault();const k=document.querySelector('[name=kind]:checked').value,note=$('note').value.trim(),v=$('when').value;
+ if(k==='note'&&!note){toast('כתבי כמה מילים בהערה');$('note').focus();return}
+ const at=v?+new Date(v):Date.now();if(at>Date.now()+6e4){toast('התאריך עוד לא הגיע');return}
+ $('save').disabled=true;let ok;
+ if(edit){const old=edit;try{await put({...old,k,note,at:v?at:old.at});ok=1;toast('הרישום עודכן',()=>put(old))}catch{fail()}}else ok=await rec(k,note,at);
+ $('save').disabled=false;if(ok)reset()};
+$('list').onclick=async ev=>{const b=ev.target.closest('button');if(!b)return;const e=log.find(x=>x.id===(b.dataset.e||b.dataset.d));if(!e)return;
+ if(b.dataset.d){try{await del(e.id);if(edit&&edit.id===e.id)reset();toast('נמחק',()=>put(e))}catch{fail()}return}
+ edit=e;$('k-'+e.k).checked=true;$('note').value=e.note||'';const d=new Date(e.at);$('when').value=new Date(e.at-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+ $('ft').textContent='עריכת רישום';$('save').textContent='שמירת השינוי';$('cancel').hidden=false;$('form').scrollIntoView({block:'center'});$('note').focus({preventScroll:true})};
+sync();dress();goHome();refresh();
+setInterval(now,6e4);
+const bad=()=>{if(ready.log)return;$('head').textContent='היומן לא נפתח';$('sub').textContent='אי אפשר לשמור כרגע. ודאי שאת מחוברת לחשבון ופתחי את האתר שוב. המדריך עובד בכל מקרה.'};
+/* a garden kept in this browser, with the same calls as the shared store */
+function localStore(){const KEY='garden-guest';let D={};try{D=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+ const subs=new Set(),snap=p=>({id:p.split('/')[1],exists:p in D,data:()=>D[p],metadata:{fromCache:false}}),commit=n=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(n))}catch{ok=false}D=n;subs.forEach(f=>f());if(!ok)$('loc').textContent='הדפדפן הזה לא מאפשר לשמור, והרישומים יימחקו כשתסגרו את הדף.'},watch=f=>{subs.add(f);f()};
+ return{doc:p=>({set:async v=>commit({...D,[p]:v}),delete:async()=>{const{[p]:_,...n}=D;commit(n)},onSnapshot:f=>watch(()=>f(snap(p)))}),
+  collection:c=>{let by=null;const q={orderBy:k=>{by=k;return q},limit:()=>q,onSnapshot:f=>watch(()=>{const docs=Object.keys(D).filter(k=>k.startsWith(c+'/')).map(snap);if(by)docs.sort((a,b)=>b.data()[by]-a.data()[by]);f({docs,metadata:{fromCache:false}})})};return q}}}
+let turn=0;
+function attach(store,isGuest){const me=++turn,here=()=>me===turn;db=store;guest=isGuest;$('loc').hidden=!guest;PL={};logs=[];ready={log:0,stage:0,ticks:0};
+ const tm=setTimeout(()=>here()&&bad(),15000);
+ db.collection('log').orderBy('at','desc').limit(1000).onSnapshot(s=>{if(!here())return;clearTimeout(tm);logs=s.docs.map(d=>({id:d.id,...d.data()}));ready.log=1;for(const i of['water','wet','save','begin'])$(i).disabled=false;sync();now();list()},()=>here()&&bad());
+
+ /* the pepper's state from before there were other plants; plants/pepper replaces it once something changes */
+ let old={},got={};const merge=()=>{PL={...got};const o={...old,...got.pepper};if(Object.keys(o).length)PL.pepper=o;refresh()};
+ const pre=f=>s=>{if(!here())return;if(s.exists){old={...old,...f(s.data())};merge()}};
+ db.doc('plant/stage').onSnapshot(pre(d=>({i:d.i,at:d.at||0})),()=>{});db.doc('plant/ticks').onSnapshot(pre(d=>({ticks:{...d}})),()=>{});
+ db.collection('plants').onSnapshot(s=>{if(!here())return;got={};s.docs.forEach(d=>{if(G[d.id])got[d.id]=d.data()});if(!s.metadata?.fromCache)ready.stage=ready.ticks=1;merge()},()=>{});}
+(async()=>{let done=false;const wait=setTimeout(()=>{if(!done)attach(localStore(),true)},7000);
+ let d=null,w=null;try{if(window.claude)[d,w]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').then(u=>u?u.can('data.write'):null).catch(()=>null)])}catch{}
+ done=true;clearTimeout(wait);if(d&&w!==false)attach(d,false);else if(!db)attach(localStore(),true)})();
+}</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
